@@ -1,0 +1,35 @@
+{
+  "name": "global-news-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Global News Hub — Personal international news reading and media research PWA workbench.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "feeds:sync": "node scripts/fetch-feeds.mjs",
+    "feeds:verify": "node scripts/fetch-feeds.mjs --verify-only",
+    "check": "bash scripts/check.sh"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.0.8",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Global News Hub — 全球顶级媒体新闻聚合",
+  "short_name": "Global News",
+  "description": "个人全球新闻阅读与媒体研究工作台，聚合欧美 26 家主流媒体官方 RSS 与多源事件对比。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B2545",
+  "theme_color": "#0B2545",
+  "lang": "zh-CN",
+  "categories": ["news", "magazines", "education"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

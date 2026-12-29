@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Global News Hub">
+  <rect width="512" height="512" rx="96" fill="#0B2545"/>
+  <rect x="28" y="28" width="456" height="456" rx="72" fill="none" stroke="#1E4E8C" stroke-width="6"/>
+  <g stroke="#E2E8F0" stroke-width="14" fill="none" stroke-linecap="round">
+    <circle cx="256" cy="222" r="118"/>
+    <ellipse cx="256" cy="222" rx="56" ry="118"/>
+    <line x1="138" y1="222" x2="374" y2="222"/>
+    <path d="M156 164 Q256 188 356 164"/>
+    <path d="M156 280 Q256 256 356 280"/>
+  </g>
+  <rect x="96" y="378" width="320" height="8" rx="4" fill="#3B82F6"/>
+  <text x="256" y="438" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="48" letter-spacing="8" fill="#FFFFFF">GNH</text>
+  <circle cx="386" cy="118" r="24" fill="#C81E1E"/>
+</svg>

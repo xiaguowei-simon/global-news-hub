@@ -1,0 +1,1937 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-28T13:45:41.812Z",
+  "sources": [
+    {
+      "id": "nyt",
+      "name": "The New York Times",
+      "zhName": "纽约时报",
+      "shortName": "NYT",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://www.nytimes.com",
+      "paywallType": "metered",
+      "categories": [
+        "top-stories",
+        "world",
+        "business",
+        "tech",
+        "us",
+        "culture",
+        "deep-dive"
+      ],
+      "status": "active",
+      "statusReason": "官方 RSS 频道正常可用（已实测返回 2026-12 最新报道）。",
+      "alternativeNote": "官网提供订阅与每日免费精选，RSS 仅抓取标题、摘要与原文链接。",
+      "feeds": [
+        {
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+          "category": "top-stories",
+          "label": "Home Page"
+        },
+        {
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+          "category": "business",
+          "label": "Business"
+        },
+        {
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+          "category": "tech",
+          "label": "Technology"
+        },
+        {
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
+          "category": "us",
+          "label": "U.S."
+        },
+        {
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml",
+          "category": "culture",
+          "label": "Arts"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 6,
+      "totalFeedCount": 6,
+      "articleCount": 55,
+      "feedHealth": [
+        {
+          "label": "Home Page",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 963,
+          "error": null
+        },
+        {
+          "label": "World",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1169,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1090,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 2337,
+          "error": null
+        },
+        {
+          "label": "U.S.",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 2405,
+          "error": null
+        },
+        {
+          "label": "Arts",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 2552,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "wapo",
+      "name": "The Washington Post",
+      "zhName": "华盛顿邮报",
+      "shortName": "WaPo",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://www.washingtonpost.com",
+      "paywallType": "metered",
+      "categories": [
+        "world",
+        "us",
+        "business"
+      ],
+      "status": "active",
+      "statusReason": "官方 World / National / Business RSS 正常可用（Politics 频道超时已剔除）。",
+      "alternativeNote": "全文受订阅限制，本工作台仅展示官方 RSS 提供的标题与摘要并跳转官网。",
+      "feeds": [
+        {
+          "url": "https://feeds.washingtonpost.com/rss/world",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://feeds.washingtonpost.com/rss/national",
+          "category": "us",
+          "label": "National"
+        },
+        {
+          "url": "https://feeds.washingtonpost.com/rss/business",
+          "category": "business",
+          "label": "Business"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 3,
+      "totalFeedCount": 3,
+      "articleCount": 27,
+      "feedHealth": [
+        {
+          "label": "World",
+          "url": "https://feeds.washingtonpost.com/rss/world",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 11721,
+          "error": null
+        },
+        {
+          "label": "National",
+          "url": "https://feeds.washingtonpost.com/rss/national",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 37037,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://feeds.washingtonpost.com/rss/business",
+          "ok": true,
+          "itemCount": 7,
+          "latencyMs": 21712,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "wsj",
+      "name": "The Wall Street Journal",
+      "zhName": "华尔街日报",
+      "shortName": "WSJ",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://www.wsj.com",
+      "paywallType": "paywall",
+      "categories": [
+        "world",
+        "business",
+        "tech",
+        "us"
+      ],
+      "status": "active",
+      "statusReason": "道琼斯官方公开 RSS（feeds.content.dowjones.io）正常可用，已剔除 2025 年停更的旧域名。",
+      "alternativeNote": "WSJ 实行严格付费墙，RSS 仅用于标题与要点追踪，全文请通过官方订阅阅读。",
+      "feeds": [
+        {
+          "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+          "category": "world",
+          "label": "World News"
+        },
+        {
+          "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+          "category": "business",
+          "label": "Markets"
+        },
+        {
+          "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+          "category": "business",
+          "label": "U.S. Business"
+        },
+        {
+          "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
+          "category": "tech",
+          "label": "Technology"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 4,
+      "totalFeedCount": 4,
+      "articleCount": 33,
+      "feedHealth": [
+        {
+          "label": "World News",
+          "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 814,
+          "error": null
+        },
+        {
+          "label": "Markets",
+          "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1058,
+          "error": null
+        },
+        {
+          "label": "U.S. Business",
+          "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 922,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 306,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ap",
+      "name": "Associated Press",
+      "zhName": "美联社",
+      "shortName": "AP",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://apnews.com",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "us",
+        "business",
+        "tech"
+      ],
+      "status": "unavailable",
+      "statusReason": "实测 apnews.com 官方 RSS 路径返回 HTTP 403，美联社已停止向公众提供免费官方 RSS。",
+      "alternativeNote": "可直接访问 apnews.com 免费阅读官网报道，或通过官方 App / 邮件简报订阅（商业用途需申请 AP Media API）。",
+      "feeds": [],
+      "runtimeStatus": "unavailable",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 0,
+      "totalFeedCount": 0,
+      "articleCount": 0,
+      "feedHealth": []
+    },
+    {
+      "id": "cnn",
+      "name": "CNN",
+      "zhName": "美国有线电视新闻网",
+      "shortName": "CNN",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://edition.cnn.com",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "us",
+        "business",
+        "tech"
+      ],
+      "status": "unavailable",
+      "statusReason": "实测 rss.cnn.com 官方 RSS 虽返回 200，但最新条目停留在 2023 年 4 月，已停止维护更新；为防止陈旧新闻冒充实时动态，已主动禁用。",
+      "alternativeNote": "请直接访问 edition.cnn.com 或使用 CNN 官方应用与邮件快讯获取实时报道。",
+      "feeds": [],
+      "runtimeStatus": "unavailable",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 0,
+      "totalFeedCount": 0,
+      "articleCount": 0,
+      "feedHealth": []
+    },
+    {
+      "id": "bloomberg",
+      "name": "Bloomberg",
+      "zhName": "彭博社",
+      "shortName": "Bloomberg",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://www.bloomberg.com",
+      "paywallType": "paywall",
+      "categories": [
+        "business",
+        "tech",
+        "us",
+        "world"
+      ],
+      "status": "active",
+      "statusReason": "官方 feeds.bloomberg.com RSS 正常可用。",
+      "alternativeNote": "全文受订阅限制，本工作台仅聚合官方 RSS 标题与公开摘要。",
+      "feeds": [
+        {
+          "url": "https://feeds.bloomberg.com/markets/news.rss",
+          "category": "business",
+          "label": "Markets"
+        },
+        {
+          "url": "https://feeds.bloomberg.com/economics/news.rss",
+          "category": "business",
+          "label": "Economics"
+        },
+        {
+          "url": "https://feeds.bloomberg.com/technology/news.rss",
+          "category": "tech",
+          "label": "Technology"
+        },
+        {
+          "url": "https://feeds.bloomberg.com/politics/news.rss",
+          "category": "us",
+          "label": "Politics"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 4,
+      "totalFeedCount": 4,
+      "articleCount": 39,
+      "feedHealth": [
+        {
+          "label": "Markets",
+          "url": "https://feeds.bloomberg.com/markets/news.rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 2978,
+          "error": null
+        },
+        {
+          "label": "Economics",
+          "url": "https://feeds.bloomberg.com/economics/news.rss",
+          "ok": true,
+          "itemCount": 9,
+          "latencyMs": 3169,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://feeds.bloomberg.com/technology/news.rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 3141,
+          "error": null
+        },
+        {
+          "label": "Politics",
+          "url": "https://feeds.bloomberg.com/politics/news.rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1300,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "npr",
+      "name": "NPR",
+      "zhName": "美国国家公共电台",
+      "shortName": "NPR",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://www.npr.org",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "us",
+        "business",
+        "tech",
+        "culture"
+      ],
+      "status": "active",
+      "statusReason": "官方 feeds.npr.org 公开 RSS 正常可用且全文免费开放。",
+      "alternativeNote": "NPR 属非营利公共媒体，点击原文链接可直接免费阅读全文或收听广播。",
+      "feeds": [
+        {
+          "url": "https://feeds.npr.org/1001/rss.xml",
+          "category": "top-stories",
+          "label": "Top News"
+        },
+        {
+          "url": "https://feeds.npr.org/1004/rss.xml",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://feeds.npr.org/1006/rss.xml",
+          "category": "business",
+          "label": "Business"
+        },
+        {
+          "url": "https://feeds.npr.org/1019/rss.xml",
+          "category": "tech",
+          "label": "Technology"
+        },
+        {
+          "url": "https://feeds.npr.org/1008/rss.xml",
+          "category": "culture",
+          "label": "Arts & Life"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 5,
+      "totalFeedCount": 5,
+      "articleCount": 43,
+      "feedHealth": [
+        {
+          "label": "Top News",
+          "url": "https://feeds.npr.org/1001/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 940,
+          "error": null
+        },
+        {
+          "label": "World",
+          "url": "https://feeds.npr.org/1004/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1088,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://feeds.npr.org/1006/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 143,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://feeds.npr.org/1019/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 385,
+          "error": null
+        },
+        {
+          "label": "Arts & Life",
+          "url": "https://feeds.npr.org/1008/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 363,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "name": "TIME",
+      "zhName": "时代周刊",
+      "shortName": "TIME",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://time.com",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "tech",
+        "deep-dive"
+      ],
+      "status": "active",
+      "statusReason": "官方 time.com RSS 频道正常可用。",
+      "alternativeNote": "适合追踪深度特稿与全球议题专题。",
+      "feeds": [
+        {
+          "url": "https://time.com/feed/",
+          "category": "deep-dive",
+          "label": "TIME Top"
+        },
+        {
+          "url": "https://time.com/world/feed/",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://time.com/tech/feed/",
+          "category": "tech",
+          "label": "Tech"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 3,
+      "totalFeedCount": 3,
+      "articleCount": 10,
+      "feedHealth": [
+        {
+          "label": "TIME Top",
+          "url": "https://time.com/feed/",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1281,
+          "error": null
+        },
+        {
+          "label": "World",
+          "url": "https://time.com/world/feed/",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1528,
+          "error": null
+        },
+        {
+          "label": "Tech",
+          "url": "https://time.com/tech/feed/",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1136,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "cnbc",
+      "name": "CNBC",
+      "zhName": "CNBC 财经",
+      "shortName": "CNBC",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://www.cnbc.com",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "business",
+        "tech",
+        "us"
+      ],
+      "status": "active",
+      "statusReason": "官方 CNBC RSS Feed 正常可用，覆盖美股、宏观与科技板块。",
+      "alternativeNote": "大多数市场快讯免费开放，PRO 专栏需官方订阅。",
+      "feeds": [
+        {
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+          "category": "us",
+          "label": "Top News"
+        },
+        {
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+          "category": "business",
+          "label": "Finance"
+        },
+        {
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+          "category": "tech",
+          "label": "Technology"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 4,
+      "totalFeedCount": 4,
+      "articleCount": 32,
+      "feedHealth": [
+        {
+          "label": "Top News",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1716,
+          "error": null
+        },
+        {
+          "label": "World",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1577,
+          "error": null
+        },
+        {
+          "label": "Finance",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1198,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 625,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "newyorker",
+      "name": "The New Yorker",
+      "zhName": "纽约客",
+      "shortName": "New Yorker",
+      "country": "US",
+      "countryZh": "美国",
+      "region": "us",
+      "language": "en",
+      "website": "https://www.newyorker.com",
+      "paywallType": "metered",
+      "categories": [
+        "deep-dive",
+        "culture",
+        "us"
+      ],
+      "status": "active",
+      "statusReason": "官方 News / Culture RSS 正常可用，提供高质量长篇特稿与文化评论。",
+      "alternativeNote": "按月限额阅读，本工作台仅展示官方 RSS 摘要。",
+      "feeds": [
+        {
+          "url": "https://www.newyorker.com/feed/news",
+          "category": "deep-dive",
+          "label": "News & Essays"
+        },
+        {
+          "url": "https://www.newyorker.com/feed/culture",
+          "category": "culture",
+          "label": "Culture"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 2,
+      "totalFeedCount": 2,
+      "articleCount": 19,
+      "feedHealth": [
+        {
+          "label": "News & Essays",
+          "url": "https://www.newyorker.com/feed/news",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 578,
+          "error": null
+        },
+        {
+          "label": "Culture",
+          "url": "https://www.newyorker.com/feed/culture",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 610,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "reuters",
+      "name": "Reuters",
+      "zhName": "路透社",
+      "shortName": "Reuters",
+      "country": "UK",
+      "countryZh": "英国",
+      "region": "uk",
+      "language": "en",
+      "website": "https://www.reuters.com",
+      "paywallType": "metered",
+      "categories": [
+        "top-stories",
+        "world",
+        "business",
+        "tech"
+      ],
+      "status": "unavailable",
+      "statusReason": "实测官方 RSS 路径返回 HTTP 401/404，路透社已于 2020 年起停止向公众提供免费 RSS 接口。",
+      "alternativeNote": "可直接访问 reuters.com 官网或官方 App（商业数据需使用 Reuters Connect 授权 API）。",
+      "feeds": [],
+      "runtimeStatus": "unavailable",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 0,
+      "totalFeedCount": 0,
+      "articleCount": 0,
+      "feedHealth": []
+    },
+    {
+      "id": "bbc",
+      "name": "BBC News",
+      "zhName": "英国广播公司",
+      "shortName": "BBC",
+      "country": "UK",
+      "countryZh": "英国",
+      "region": "uk",
+      "language": "en",
+      "website": "https://www.bbc.com/news",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "business",
+        "tech",
+        "europe",
+        "us",
+        "culture"
+      ],
+      "status": "active",
+      "statusReason": "官方 feeds.bbci.co.uk 全频道 RSS 稳定可用。",
+      "alternativeNote": "BBC 国际版新闻免费阅读，更新频率高。",
+      "feeds": [
+        {
+          "url": "https://feeds.bbci.co.uk/news/rss.xml",
+          "category": "top-stories",
+          "label": "Top Stories"
+        },
+        {
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+          "category": "business",
+          "label": "Business"
+        },
+        {
+          "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+          "category": "tech",
+          "label": "Technology"
+        },
+        {
+          "url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
+          "category": "europe",
+          "label": "Europe"
+        },
+        {
+          "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+          "category": "us",
+          "label": "US & Canada"
+        },
+        {
+          "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+          "category": "culture",
+          "label": "Arts"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 7,
+      "totalFeedCount": 7,
+      "articleCount": 57,
+      "feedHealth": [
+        {
+          "label": "Top Stories",
+          "url": "https://feeds.bbci.co.uk/news/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 614,
+          "error": null
+        },
+        {
+          "label": "World",
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 890,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 843,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 360,
+          "error": null
+        },
+        {
+          "label": "Europe",
+          "url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 499,
+          "error": null
+        },
+        {
+          "label": "US & Canada",
+          "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 514,
+          "error": null
+        },
+        {
+          "label": "Arts",
+          "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 450,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "name": "The Guardian",
+      "zhName": "卫报",
+      "shortName": "Guardian",
+      "country": "UK",
+      "countryZh": "英国",
+      "region": "uk",
+      "language": "en",
+      "website": "https://www.theguardian.com",
+      "paywallType": "free",
+      "categories": [
+        "world",
+        "business",
+        "tech",
+        "us",
+        "europe",
+        "culture",
+        "deep-dive"
+      ],
+      "status": "active",
+      "statusReason": "官方全站 RSS 频道稳定可用，且另提供开放的 Guardian Open Platform API。",
+      "alternativeNote": "全文免费阅读（读者资助模式），可完整查看国际与评论报道。",
+      "feeds": [
+        {
+          "url": "https://www.theguardian.com/world/rss",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://www.theguardian.com/uk/business/rss",
+          "category": "business",
+          "label": "Business"
+        },
+        {
+          "url": "https://www.theguardian.com/uk/technology/rss",
+          "category": "tech",
+          "label": "Technology"
+        },
+        {
+          "url": "https://www.theguardian.com/us-news/rss",
+          "category": "us",
+          "label": "US News"
+        },
+        {
+          "url": "https://www.theguardian.com/world/europe-news/rss",
+          "category": "europe",
+          "label": "Europe"
+        },
+        {
+          "url": "https://www.theguardian.com/uk/culture/rss",
+          "category": "culture",
+          "label": "Culture"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 6,
+      "totalFeedCount": 6,
+      "articleCount": 54,
+      "feedHealth": [
+        {
+          "label": "World",
+          "url": "https://www.theguardian.com/world/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 545,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://www.theguardian.com/uk/business/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 590,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://www.theguardian.com/uk/technology/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 583,
+          "error": null
+        },
+        {
+          "label": "US News",
+          "url": "https://www.theguardian.com/us-news/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 686,
+          "error": null
+        },
+        {
+          "label": "Europe",
+          "url": "https://www.theguardian.com/world/europe-news/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 252,
+          "error": null
+        },
+        {
+          "label": "Culture",
+          "url": "https://www.theguardian.com/uk/culture/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 261,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "ft",
+      "name": "Financial Times",
+      "zhName": "金融时报",
+      "shortName": "FT",
+      "country": "UK",
+      "countryZh": "英国",
+      "region": "uk",
+      "language": "en",
+      "website": "https://www.ft.com",
+      "paywallType": "paywall",
+      "categories": [
+        "top-stories",
+        "world",
+        "business",
+        "tech",
+        "deep-dive"
+      ],
+      "status": "active",
+      "statusReason": "官方 ft.com RSS 频道正常可用。",
+      "alternativeNote": "FT 实行严格付费墙，本工作台仅展示官方 RSS 提供的标题与简短摘要，不绕过付费墙。",
+      "feeds": [
+        {
+          "url": "https://www.ft.com/rss/home",
+          "category": "top-stories",
+          "label": "FT Home"
+        },
+        {
+          "url": "https://www.ft.com/world?format=rss",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://www.ft.com/markets?format=rss",
+          "category": "business",
+          "label": "Markets"
+        },
+        {
+          "url": "https://www.ft.com/technology?format=rss",
+          "category": "tech",
+          "label": "Technology"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 4,
+      "totalFeedCount": 4,
+      "articleCount": 30,
+      "feedHealth": [
+        {
+          "label": "FT Home",
+          "url": "https://www.ft.com/rss/home",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1145,
+          "error": null
+        },
+        {
+          "label": "World",
+          "url": "https://www.ft.com/world?format=rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 634,
+          "error": null
+        },
+        {
+          "label": "Markets",
+          "url": "https://www.ft.com/markets?format=rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 629,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://www.ft.com/technology?format=rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 492,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "economist",
+      "name": "The Economist",
+      "zhName": "经济学人",
+      "shortName": "Economist",
+      "country": "UK",
+      "countryZh": "英国",
+      "region": "uk",
+      "language": "en",
+      "website": "https://www.economist.com",
+      "paywallType": "paywall",
+      "categories": [
+        "deep-dive",
+        "world",
+        "business",
+        "tech",
+        "europe",
+        "us",
+        "culture"
+      ],
+      "status": "active",
+      "statusReason": "官方分板块 RSS 正常可用，适合深度宏观与周期性分析。",
+      "alternativeNote": "订阅制深度周刊，本工作台仅展示官方 RSS 标题与导语。",
+      "feeds": [
+        {
+          "url": "https://www.economist.com/international/rss.xml",
+          "category": "deep-dive",
+          "label": "International"
+        },
+        {
+          "url": "https://www.economist.com/finance-and-economics/rss.xml",
+          "category": "business",
+          "label": "Finance & Economics"
+        },
+        {
+          "url": "https://www.economist.com/science-and-technology/rss.xml",
+          "category": "tech",
+          "label": "Science & Tech"
+        },
+        {
+          "url": "https://www.economist.com/europe/rss.xml",
+          "category": "europe",
+          "label": "Europe"
+        },
+        {
+          "url": "https://www.economist.com/united-states/rss.xml",
+          "category": "us",
+          "label": "United States"
+        },
+        {
+          "url": "https://www.economist.com/culture/rss.xml",
+          "category": "culture",
+          "label": "Culture"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 6,
+      "totalFeedCount": 6,
+      "articleCount": 39,
+      "feedHealth": [
+        {
+          "label": "International",
+          "url": "https://www.economist.com/international/rss.xml",
+          "ok": true,
+          "itemCount": 4,
+          "latencyMs": 1254,
+          "error": null
+        },
+        {
+          "label": "Finance & Economics",
+          "url": "https://www.economist.com/finance-and-economics/rss.xml",
+          "ok": true,
+          "itemCount": 6,
+          "latencyMs": 1608,
+          "error": null
+        },
+        {
+          "label": "Science & Tech",
+          "url": "https://www.economist.com/science-and-technology/rss.xml",
+          "ok": true,
+          "itemCount": 4,
+          "latencyMs": 1421,
+          "error": null
+        },
+        {
+          "label": "Europe",
+          "url": "https://www.economist.com/europe/rss.xml",
+          "ok": true,
+          "itemCount": 6,
+          "latencyMs": 1321,
+          "error": null
+        },
+        {
+          "label": "United States",
+          "url": "https://www.economist.com/united-states/rss.xml",
+          "ok": true,
+          "itemCount": 9,
+          "latencyMs": 516,
+          "error": null
+        },
+        {
+          "label": "Culture",
+          "url": "https://www.economist.com/culture/rss.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 374,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "thetimes",
+      "name": "The Times",
+      "zhName": "泰晤士报",
+      "shortName": "The Times",
+      "country": "UK",
+      "countryZh": "英国",
+      "region": "uk",
+      "language": "en",
+      "website": "https://www.thetimes.com",
+      "paywallType": "paywall",
+      "categories": [
+        "world",
+        "business",
+        "europe",
+        "culture"
+      ],
+      "status": "unavailable",
+      "statusReason": "实测官方 /rss 路径返回 HTML 页面而非有效 XML RSS，泰晤士报未对外开放公开 RSS 源。",
+      "alternativeNote": "请通过 thetimes.com 官网或官方订阅客户端阅读。",
+      "feeds": [],
+      "runtimeStatus": "unavailable",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 0,
+      "totalFeedCount": 0,
+      "articleCount": 0,
+      "feedHealth": []
+    },
+    {
+      "id": "skynews",
+      "name": "Sky News",
+      "zhName": "天空新闻",
+      "shortName": "Sky News",
+      "country": "UK",
+      "countryZh": "英国",
+      "region": "uk",
+      "language": "en",
+      "website": "https://news.sky.com",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "business",
+        "tech",
+        "us"
+      ],
+      "status": "active",
+      "statusReason": "官方 feeds.skynews.com RSS 正常可用，适合追踪突发新闻。",
+      "alternativeNote": "免费开放阅读，涵盖英国及全球即时快讯。",
+      "feeds": [
+        {
+          "url": "https://feeds.skynews.com/feeds/rss/home.xml",
+          "category": "top-stories",
+          "label": "Home"
+        },
+        {
+          "url": "https://feeds.skynews.com/feeds/rss/world.xml",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://feeds.skynews.com/feeds/rss/business.xml",
+          "category": "business",
+          "label": "Business"
+        },
+        {
+          "url": "https://feeds.skynews.com/feeds/rss/technology.xml",
+          "category": "tech",
+          "label": "Technology"
+        },
+        {
+          "url": "https://feeds.skynews.com/feeds/rss/us.xml",
+          "category": "us",
+          "label": "US"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 5,
+      "totalFeedCount": 5,
+      "articleCount": 37,
+      "feedHealth": [
+        {
+          "label": "Home",
+          "url": "https://feeds.skynews.com/feeds/rss/home.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 490,
+          "error": null
+        },
+        {
+          "label": "World",
+          "url": "https://feeds.skynews.com/feeds/rss/world.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 466,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://feeds.skynews.com/feeds/rss/business.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 632,
+          "error": null
+        },
+        {
+          "label": "Technology",
+          "url": "https://feeds.skynews.com/feeds/rss/technology.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 401,
+          "error": null
+        },
+        {
+          "label": "US",
+          "url": "https://feeds.skynews.com/feeds/rss/us.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 800,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "independent",
+      "name": "The Independent",
+      "zhName": "独立报",
+      "shortName": "Independent",
+      "country": "UK",
+      "countryZh": "英国",
+      "region": "uk",
+      "language": "en",
+      "website": "https://www.independent.co.uk",
+      "paywallType": "free",
+      "categories": [
+        "world",
+        "business",
+        "tech",
+        "culture"
+      ],
+      "status": "active",
+      "statusReason": "官方 independent.co.uk RSS 频道正常可用。",
+      "alternativeNote": "大部分文章免费阅读。",
+      "feeds": [
+        {
+          "url": "https://www.independent.co.uk/news/world/rss",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://www.independent.co.uk/news/business/rss",
+          "category": "business",
+          "label": "Business"
+        },
+        {
+          "url": "https://www.independent.co.uk/tech/rss",
+          "category": "tech",
+          "label": "Tech"
+        },
+        {
+          "url": "https://www.independent.co.uk/arts-entertainment/rss",
+          "category": "culture",
+          "label": "Culture"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 4,
+      "totalFeedCount": 4,
+      "articleCount": 24,
+      "feedHealth": [
+        {
+          "label": "World",
+          "url": "https://www.independent.co.uk/news/world/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 679,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://www.independent.co.uk/news/business/rss",
+          "ok": true,
+          "itemCount": 1,
+          "latencyMs": 968,
+          "error": null
+        },
+        {
+          "label": "Tech",
+          "url": "https://www.independent.co.uk/tech/rss",
+          "ok": true,
+          "itemCount": 3,
+          "latencyMs": 467,
+          "error": null
+        },
+        {
+          "label": "Culture",
+          "url": "https://www.independent.co.uk/arts-entertainment/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 261,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "lemonde",
+      "name": "Le Monde",
+      "zhName": "法国世界报",
+      "shortName": "Le Monde",
+      "country": "FR",
+      "countryZh": "法国",
+      "region": "europe",
+      "language": "en",
+      "website": "https://www.lemonde.fr/en/",
+      "paywallType": "metered",
+      "categories": [
+        "top-stories",
+        "europe",
+        "world",
+        "business",
+        "deep-dive"
+      ],
+      "status": "active",
+      "statusReason": "官方英文版及法文版 RSS 均正常可用。",
+      "alternativeNote": "优先拉取官方英文版精选与法文国际/财经频道，部分深度稿件需订阅。",
+      "feeds": [
+        {
+          "url": "https://www.lemonde.fr/en/rss/une.xml",
+          "category": "europe",
+          "label": "English Edition"
+        },
+        {
+          "url": "https://www.lemonde.fr/international/rss_full.xml",
+          "category": "world",
+          "label": "International (FR)"
+        },
+        {
+          "url": "https://www.lemonde.fr/economie/rss_full.xml",
+          "category": "business",
+          "label": "Économie (FR)"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 3,
+      "totalFeedCount": 3,
+      "articleCount": 28,
+      "feedHealth": [
+        {
+          "label": "English Edition",
+          "url": "https://www.lemonde.fr/en/rss/une.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1105,
+          "error": null
+        },
+        {
+          "label": "International (FR)",
+          "url": "https://www.lemonde.fr/international/rss_full.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1471,
+          "error": null
+        },
+        {
+          "label": "Économie (FR)",
+          "url": "https://www.lemonde.fr/economie/rss_full.xml",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1202,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "afp",
+      "name": "AFP",
+      "zhName": "法新社",
+      "shortName": "AFP",
+      "country": "FR",
+      "countryZh": "法国",
+      "region": "europe",
+      "language": "en",
+      "website": "https://www.afp.com/en",
+      "paywallType": "paywall",
+      "categories": [
+        "world",
+        "europe",
+        "business"
+      ],
+      "status": "unavailable",
+      "statusReason": "实测 afp.com 与 factcheck.afp.com RSS 返回 HTTP 403，法新社通讯社电讯主要面向机构商业授权，不开放公开 RSS 抓取。",
+      "alternativeNote": "可访问 afp.com/en 或 factcheck.afp.com 查看官网公开资讯与事实核查专栏。",
+      "feeds": [],
+      "runtimeStatus": "unavailable",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 0,
+      "totalFeedCount": 0,
+      "articleCount": 0,
+      "feedHealth": []
+    },
+    {
+      "id": "france24",
+      "name": "France 24",
+      "zhName": "法兰西 24",
+      "shortName": "France 24",
+      "country": "FR",
+      "countryZh": "法国",
+      "region": "europe",
+      "language": "en",
+      "website": "https://www.france24.com/en/",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "europe",
+        "business",
+        "culture"
+      ],
+      "status": "active",
+      "statusReason": "官方英文版 RSS 频道稳定可用。",
+      "alternativeNote": "法国公共国际媒体，全文免费开放。",
+      "feeds": [
+        {
+          "url": "https://www.france24.com/en/rss",
+          "category": "world",
+          "label": "Top Stories"
+        },
+        {
+          "url": "https://www.france24.com/en/europe/rss",
+          "category": "europe",
+          "label": "Europe"
+        },
+        {
+          "url": "https://www.france24.com/en/business-tech/rss",
+          "category": "business",
+          "label": "Business & Tech"
+        },
+        {
+          "url": "https://www.france24.com/en/culture/rss",
+          "category": "culture",
+          "label": "Culture"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 4,
+      "totalFeedCount": 4,
+      "articleCount": 39,
+      "feedHealth": [
+        {
+          "label": "Top Stories",
+          "url": "https://www.france24.com/en/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 332,
+          "error": null
+        },
+        {
+          "label": "Europe",
+          "url": "https://www.france24.com/en/europe/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 201,
+          "error": null
+        },
+        {
+          "label": "Business & Tech",
+          "url": "https://www.france24.com/en/business-tech/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 89,
+          "error": null
+        },
+        {
+          "label": "Culture",
+          "url": "https://www.france24.com/en/culture/rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 179,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "dw",
+      "name": "Deutsche Welle",
+      "zhName": "德国之声",
+      "shortName": "DW",
+      "country": "DE",
+      "countryZh": "德国",
+      "region": "europe",
+      "language": "en",
+      "website": "https://www.dw.com/en/",
+      "paywallType": "free",
+      "categories": [
+        "top-stories",
+        "world",
+        "europe",
+        "business",
+        "culture"
+      ],
+      "status": "active",
+      "statusReason": "官方 RDF/RSS 英文频道实时更新正常可用。",
+      "alternativeNote": "德国公共国际广播机构，全文免费开放。",
+      "feeds": [
+        {
+          "url": "https://rss.dw.com/rdf/rss-en-top",
+          "category": "top-stories",
+          "label": "Top Stories"
+        },
+        {
+          "url": "https://rss.dw.com/rdf/rss-en-world",
+          "category": "world",
+          "label": "World"
+        },
+        {
+          "url": "https://rss.dw.com/rdf/rss-en-eu",
+          "category": "europe",
+          "label": "Europe"
+        },
+        {
+          "url": "https://rss.dw.com/rdf/rss-en-bus",
+          "category": "business",
+          "label": "Business"
+        },
+        {
+          "url": "https://rss.dw.com/rdf/rss-en-cul",
+          "category": "culture",
+          "label": "Culture"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 5,
+      "totalFeedCount": 5,
+      "articleCount": 35,
+      "feedHealth": [
+        {
+          "label": "Top Stories",
+          "url": "https://rss.dw.com/rdf/rss-en-top",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 898,
+          "error": null
+        },
+        {
+          "label": "World",
+          "url": "https://rss.dw.com/rdf/rss-en-world",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1828,
+          "error": null
+        },
+        {
+          "label": "Europe",
+          "url": "https://rss.dw.com/rdf/rss-en-eu",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 3130,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://rss.dw.com/rdf/rss-en-bus",
+          "ok": true,
+          "itemCount": 7,
+          "latencyMs": 1582,
+          "error": null
+        },
+        {
+          "label": "Culture",
+          "url": "https://rss.dw.com/rdf/rss-en-cul",
+          "ok": true,
+          "itemCount": 5,
+          "latencyMs": 343,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "diezeit",
+      "name": "Die Zeit",
+      "zhName": "德国时代周报",
+      "shortName": "ZEIT",
+      "country": "DE",
+      "countryZh": "德国",
+      "region": "europe",
+      "language": "de",
+      "website": "https://www.zeit.de",
+      "paywallType": "metered",
+      "categories": [
+        "europe",
+        "business",
+        "tech",
+        "deep-dive"
+      ],
+      "status": "active",
+      "statusReason": "官方 newsfeed.zeit.de 主源与政治/财经/科技频道正常可用（Kultur 子源 404 已剔除）。",
+      "alternativeNote": "德语权威周报与在线新闻，Z+ 深度文章需订阅。",
+      "feeds": [
+        {
+          "url": "https://newsfeed.zeit.de/index",
+          "category": "europe",
+          "label": "ZEIT Online"
+        },
+        {
+          "url": "https://newsfeed.zeit.de/politik/index",
+          "category": "deep-dive",
+          "label": "Politik"
+        },
+        {
+          "url": "https://newsfeed.zeit.de/wirtschaft/index",
+          "category": "business",
+          "label": "Wirtschaft"
+        },
+        {
+          "url": "https://newsfeed.zeit.de/digital/index",
+          "category": "tech",
+          "label": "Digital"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 4,
+      "totalFeedCount": 4,
+      "articleCount": 31,
+      "feedHealth": [
+        {
+          "label": "ZEIT Online",
+          "url": "https://newsfeed.zeit.de/index",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 2396,
+          "error": null
+        },
+        {
+          "label": "Politik",
+          "url": "https://newsfeed.zeit.de/politik/index",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1803,
+          "error": null
+        },
+        {
+          "label": "Wirtschaft",
+          "url": "https://newsfeed.zeit.de/wirtschaft/index",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1653,
+          "error": null
+        },
+        {
+          "label": "Digital",
+          "url": "https://newsfeed.zeit.de/digital/index",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 426,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "spiegel",
+      "name": "Der Spiegel",
+      "zhName": "明镜周刊",
+      "shortName": "SPIEGEL",
+      "country": "DE",
+      "countryZh": "德国",
+      "region": "europe",
+      "language": "en",
+      "website": "https://www.spiegel.de/international/",
+      "paywallType": "metered",
+      "categories": [
+        "europe",
+        "deep-dive",
+        "business"
+      ],
+      "status": "active",
+      "statusReason": "官方英文国际版及德文实时新闻 RSS 正常可用。",
+      "alternativeNote": "SPIEGEL International 英文深度调查报道质量高。",
+      "feeds": [
+        {
+          "url": "https://www.spiegel.de/international/index.rss",
+          "category": "deep-dive",
+          "label": "International (EN)"
+        },
+        {
+          "url": "https://www.spiegel.de/schlagzeilen/index.rss",
+          "category": "europe",
+          "label": "Schlagzeilen (DE)"
+        },
+        {
+          "url": "https://www.spiegel.de/wirtschaft/index.rss",
+          "category": "business",
+          "label": "Wirtschaft (DE)"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 3,
+      "totalFeedCount": 3,
+      "articleCount": 19,
+      "feedHealth": [
+        {
+          "label": "International (EN)",
+          "url": "https://www.spiegel.de/international/index.rss",
+          "ok": true,
+          "itemCount": 1,
+          "latencyMs": 1272,
+          "error": null
+        },
+        {
+          "label": "Schlagzeilen (DE)",
+          "url": "https://www.spiegel.de/schlagzeilen/index.rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1322,
+          "error": null
+        },
+        {
+          "label": "Wirtschaft (DE)",
+          "url": "https://www.spiegel.de/wirtschaft/index.rss",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1273,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "elpais",
+      "name": "El País",
+      "zhName": "西班牙国家报",
+      "shortName": "EL PAÍS",
+      "country": "ES",
+      "countryZh": "西班牙",
+      "region": "europe",
+      "language": "en",
+      "website": "https://english.elpais.com",
+      "paywallType": "metered",
+      "categories": [
+        "europe",
+        "world"
+      ],
+      "status": "active",
+      "statusReason": "官方英文版及西班牙语主站 MRSS 正常可用。",
+      "alternativeNote": "优先展示英文国际版与西语国际频道。",
+      "feeds": [
+        {
+          "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada",
+          "category": "europe",
+          "label": "English Edition"
+        },
+        {
+          "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada",
+          "category": "world",
+          "label": "Internacional (ES)"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 2,
+      "totalFeedCount": 2,
+      "articleCount": 20,
+      "feedHealth": [
+        {
+          "label": "English Edition",
+          "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1721,
+          "error": null
+        },
+        {
+          "label": "Internacional (ES)",
+          "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 1029,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "euronews",
+      "name": "Euronews",
+      "zhName": "欧洲新闻台",
+      "shortName": "Euronews",
+      "country": "EU",
+      "countryZh": "泛欧",
+      "region": "europe",
+      "language": "en",
+      "website": "https://www.euronews.com",
+      "paywallType": "free",
+      "categories": [
+        "europe",
+        "world",
+        "business",
+        "tech",
+        "culture"
+      ],
+      "status": "active",
+      "statusReason": "官方 euronews.com 英文多频道 RSS 正常可用。",
+      "alternativeNote": "泛欧多语种公共视野媒体，全文免费开放。",
+      "feeds": [
+        {
+          "url": "https://www.euronews.com/rss?level=theme&name=news",
+          "category": "europe",
+          "label": "Europe & World"
+        },
+        {
+          "url": "https://www.euronews.com/rss?level=vertical&name=business",
+          "category": "business",
+          "label": "Business"
+        },
+        {
+          "url": "https://www.euronews.com/rss?level=vertical&name=next",
+          "category": "tech",
+          "label": "Next / Tech"
+        },
+        {
+          "url": "https://www.euronews.com/rss?level=vertical&name=culture",
+          "category": "culture",
+          "label": "Culture"
+        }
+      ],
+      "runtimeStatus": "active",
+      "lastVerifiedAt": "2026-12-28T13:45:41.812Z",
+      "activeFeedCount": 4,
+      "totalFeedCount": 4,
+      "articleCount": 40,
+      "feedHealth": [
+        {
+          "label": "Europe & World",
+          "url": "https://www.euronews.com/rss?level=theme&name=news",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 517,
+          "error": null
+        },
+        {
+          "label": "Business",
+          "url": "https://www.euronews.com/rss?level=vertical&name=business",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 517,
+          "error": null
+        },
+        {
+          "label": "Next / Tech",
+          "url": "https://www.euronews.com/rss?level=vertical&name=next",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 757,
+          "error": null
+        },
+        {
+          "label": "Culture",
+          "url": "https://www.euronews.com/rss?level=vertical&name=culture",
+          "ok": true,
+          "itemCount": 10,
+          "latencyMs": 292,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
