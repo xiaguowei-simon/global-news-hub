@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T10:26:13.098Z",
+  "updatedAt": "2026-12-31T10:55:25.088Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T10:26:13.098Z",
-      "articleCount": 839,
-      "clusterCount": 40,
-      "topHeadline": "First country enters 2027 as celebrations usher in New Year",
-      "topHeadlineZh": "第一个国家进入 2027 年，庆祝活动迎来新年",
+      "generatedAt": "2026-12-31T10:55:25.088Z",
+      "articleCount": 840,
+      "clusterCount": 39,
+      "topHeadline": "Stock futures fall as traders limp into final trading day of 2026: Live updates",
+      "topHeadlineZh": "随着交易员步履蹒跚地进入 2026 年最后一个交易日，股票期货下跌：实时更新",
       "file": "./data/archives/2026-12-31.json"
     },
     {
