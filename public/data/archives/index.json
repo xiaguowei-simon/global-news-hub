@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T02:58:21.232Z",
+  "updatedAt": "2026-12-31T05:03:21.336Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T02:58:21.232Z",
-      "articleCount": 721,
-      "clusterCount": 47,
-      "topHeadline": "Trump Weighing New Round of Major Strikes Against Iran",
+      "generatedAt": "2026-12-31T05:03:21.336Z",
+      "articleCount": 719,
+      "clusterCount": 46,
+      "topHeadline": "Rose Parade Postponed for First Time Ever as Storms Hit Southern California",
       "file": "./data/archives/2026-12-31.json"
     },
     {
