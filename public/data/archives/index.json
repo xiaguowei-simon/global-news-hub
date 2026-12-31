@@ -1,7 +1,15 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T22:49:09.078Z",
+  "updatedAt": "2026-12-31T01:06:22.013Z",
   "archives": [
+    {
+      "date": "2026-12-31",
+      "generatedAt": "2026-12-31T01:06:22.013Z",
+      "articleCount": 725,
+      "clusterCount": 43,
+      "topHeadline": "Organisers halt Rose Parade as relentless storm pummels California",
+      "file": "./data/archives/2026-12-31.json"
+    },
     {
       "date": "2026-12-30",
       "generatedAt": "2026-12-30T22:49:09.078Z",
