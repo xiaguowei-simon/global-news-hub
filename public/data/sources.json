@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T07:20:06.341Z",
+  "updatedAt": "2026-12-31T08:57:05.171Z",
   "sources": [
     {
       "id": "nyt",
@@ -58,7 +58,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 6,
       "totalFeedCount": 6,
       "articleCount": 52,
@@ -68,7 +68,7 @@
           "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 392,
+          "latencyMs": 116,
           "error": null
         },
         {
@@ -76,7 +76,7 @@
           "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 298,
+          "latencyMs": 129,
           "error": null
         },
         {
@@ -84,7 +84,7 @@
           "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 316,
+          "latencyMs": 116,
           "error": null
         },
         {
@@ -92,7 +92,7 @@
           "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 258,
+          "latencyMs": 74,
           "error": null
         },
         {
@@ -100,7 +100,7 @@
           "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 269,
+          "latencyMs": 82,
           "error": null
         },
         {
@@ -108,7 +108,7 @@
           "url": "https://rss.nytimes.com/services/xml/rss/nyt/Arts.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 324,
+          "latencyMs": 139,
           "error": null
         }
       ]
@@ -150,7 +150,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 3,
       "totalFeedCount": 3,
       "articleCount": 26,
@@ -160,7 +160,7 @@
           "url": "https://feeds.washingtonpost.com/rss/world",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 8182,
+          "latencyMs": 87,
           "error": null
         },
         {
@@ -168,7 +168,7 @@
           "url": "https://feeds.washingtonpost.com/rss/national",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 10159,
+          "latencyMs": 78,
           "error": null
         },
         {
@@ -176,7 +176,7 @@
           "url": "https://feeds.washingtonpost.com/rss/business",
           "ok": true,
           "itemCount": 7,
-          "latencyMs": 8168,
+          "latencyMs": 61,
           "error": null
         }
       ]
@@ -224,7 +224,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 4,
       "totalFeedCount": 4,
       "articleCount": 36,
@@ -234,7 +234,7 @@
           "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 184,
+          "latencyMs": 64,
           "error": null
         },
         {
@@ -242,7 +242,7 @@
           "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 160,
+          "latencyMs": 41,
           "error": null
         },
         {
@@ -250,7 +250,7 @@
           "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 178,
+          "latencyMs": 33,
           "error": null
         },
         {
@@ -258,7 +258,7 @@
           "url": "https://feeds.content.dowjones.io/public/rss/RSSWSJD",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 21,
+          "latencyMs": 20,
           "error": null
         }
       ]
@@ -286,7 +286,7 @@
       "alternativeNote": "可直接访问 apnews.com 免费阅读官网报道，或通过官方 App / 邮件简报订阅（商业用途需申请 AP Media API）。",
       "feeds": [],
       "runtimeStatus": "unavailable",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 0,
       "totalFeedCount": 0,
       "articleCount": 0,
@@ -315,7 +315,7 @@
       "alternativeNote": "请直接访问 edition.cnn.com 或使用 CNN 官方应用与邮件快讯获取实时报道。",
       "feeds": [],
       "runtimeStatus": "unavailable",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 0,
       "totalFeedCount": 0,
       "articleCount": 0,
@@ -364,7 +364,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 4,
       "totalFeedCount": 4,
       "articleCount": 40,
@@ -374,7 +374,7 @@
           "url": "https://feeds.bloomberg.com/markets/news.rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 342,
+          "latencyMs": 94,
           "error": null
         },
         {
@@ -382,7 +382,7 @@
           "url": "https://feeds.bloomberg.com/economics/news.rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 321,
+          "latencyMs": 91,
           "error": null
         },
         {
@@ -390,7 +390,7 @@
           "url": "https://feeds.bloomberg.com/technology/news.rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 325,
+          "latencyMs": 81,
           "error": null
         },
         {
@@ -398,7 +398,7 @@
           "url": "https://feeds.bloomberg.com/politics/news.rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 124,
+          "latencyMs": 68,
           "error": null
         }
       ]
@@ -453,7 +453,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 5,
       "totalFeedCount": 5,
       "articleCount": 39,
@@ -463,7 +463,7 @@
           "url": "https://feeds.npr.org/1001/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 141,
+          "latencyMs": 30,
           "error": null
         },
         {
@@ -471,7 +471,7 @@
           "url": "https://feeds.npr.org/1004/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 132,
+          "latencyMs": 27,
           "error": null
         },
         {
@@ -479,7 +479,7 @@
           "url": "https://feeds.npr.org/1006/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 29,
+          "latencyMs": 14,
           "error": null
         },
         {
@@ -487,7 +487,7 @@
           "url": "https://feeds.npr.org/1019/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 15,
+          "latencyMs": 16,
           "error": null
         },
         {
@@ -495,7 +495,7 @@
           "url": "https://feeds.npr.org/1008/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 14,
+          "latencyMs": 11,
           "error": null
         }
       ]
@@ -538,7 +538,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 3,
       "totalFeedCount": 3,
       "articleCount": 10,
@@ -548,7 +548,7 @@
           "url": "https://time.com/feed/",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 110,
+          "latencyMs": 29,
           "error": null
         },
         {
@@ -556,7 +556,7 @@
           "url": "https://time.com/world/feed/",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 108,
+          "latencyMs": 27,
           "error": null
         },
         {
@@ -564,7 +564,7 @@
           "url": "https://time.com/tech/feed/",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 150,
+          "latencyMs": 25,
           "error": null
         }
       ]
@@ -613,7 +613,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 4,
       "totalFeedCount": 4,
       "articleCount": 27,
@@ -623,7 +623,7 @@
           "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 194,
+          "latencyMs": 153,
           "error": null
         },
         {
@@ -631,7 +631,7 @@
           "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 238,
+          "latencyMs": 140,
           "error": null
         },
         {
@@ -639,7 +639,7 @@
           "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 125,
+          "latencyMs": 186,
           "error": null
         },
         {
@@ -647,7 +647,7 @@
           "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 136,
+          "latencyMs": 153,
           "error": null
         }
       ]
@@ -684,7 +684,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 2,
       "totalFeedCount": 2,
       "articleCount": 19,
@@ -694,7 +694,7 @@
           "url": "https://www.newyorker.com/feed/news",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 102,
+          "latencyMs": 21,
           "error": null
         },
         {
@@ -702,7 +702,7 @@
           "url": "https://www.newyorker.com/feed/culture",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 59,
+          "latencyMs": 21,
           "error": null
         }
       ]
@@ -729,7 +729,7 @@
       "alternativeNote": "可直接访问 reuters.com 官网或官方 App（商业数据需使用 Reuters Connect 授权 API）。",
       "feeds": [],
       "runtimeStatus": "unavailable",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 0,
       "totalFeedCount": 0,
       "articleCount": 0,
@@ -796,17 +796,17 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 7,
       "totalFeedCount": 7,
-      "articleCount": 49,
+      "articleCount": 48,
       "feedHealth": [
         {
           "label": "Top Stories",
           "url": "https://feeds.bbci.co.uk/news/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 183,
+          "latencyMs": 29,
           "error": null
         },
         {
@@ -814,7 +814,7 @@
           "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 163,
+          "latencyMs": 25,
           "error": null
         },
         {
@@ -822,7 +822,7 @@
           "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 174,
+          "latencyMs": 6,
           "error": null
         },
         {
@@ -830,7 +830,7 @@
           "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 61,
+          "latencyMs": 17,
           "error": null
         },
         {
@@ -838,7 +838,7 @@
           "url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 188,
+          "latencyMs": 22,
           "error": null
         },
         {
@@ -846,7 +846,7 @@
           "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 179,
+          "latencyMs": 28,
           "error": null
         },
         {
@@ -854,7 +854,7 @@
           "url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 29,
+          "latencyMs": 40,
           "error": null
         }
       ]
@@ -915,7 +915,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 6,
       "totalFeedCount": 6,
       "articleCount": 56,
@@ -925,7 +925,7 @@
           "url": "https://www.theguardian.com/world/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 78,
+          "latencyMs": 29,
           "error": null
         },
         {
@@ -941,7 +941,7 @@
           "url": "https://www.theguardian.com/uk/technology/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 25,
+          "latencyMs": 10,
           "error": null
         },
         {
@@ -949,7 +949,7 @@
           "url": "https://www.theguardian.com/us-news/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 56,
+          "latencyMs": 32,
           "error": null
         },
         {
@@ -957,7 +957,7 @@
           "url": "https://www.theguardian.com/world/europe-news/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 56,
+          "latencyMs": 17,
           "error": null
         },
         {
@@ -965,7 +965,7 @@
           "url": "https://www.theguardian.com/uk/culture/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 149,
+          "latencyMs": 32,
           "error": null
         }
       ]
@@ -1014,7 +1014,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 4,
       "totalFeedCount": 4,
       "articleCount": 24,
@@ -1024,7 +1024,7 @@
           "url": "https://www.ft.com/rss/home",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 896,
+          "latencyMs": 406,
           "error": null
         },
         {
@@ -1032,7 +1032,7 @@
           "url": "https://www.ft.com/world?format=rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 305,
+          "latencyMs": 455,
           "error": null
         },
         {
@@ -1040,7 +1040,7 @@
           "url": "https://www.ft.com/markets?format=rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 226,
+          "latencyMs": 185,
           "error": null
         },
         {
@@ -1048,7 +1048,7 @@
           "url": "https://www.ft.com/technology?format=rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 212,
+          "latencyMs": 184,
           "error": null
         }
       ]
@@ -1109,7 +1109,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 6,
       "totalFeedCount": 6,
       "articleCount": 44,
@@ -1119,7 +1119,7 @@
           "url": "https://www.economist.com/international/rss.xml",
           "ok": true,
           "itemCount": 1,
-          "latencyMs": 104,
+          "latencyMs": 58,
           "error": null
         },
         {
@@ -1127,7 +1127,7 @@
           "url": "https://www.economist.com/finance-and-economics/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 36,
+          "latencyMs": 46,
           "error": null
         },
         {
@@ -1135,7 +1135,7 @@
           "url": "https://www.economist.com/science-and-technology/rss.xml",
           "ok": true,
           "itemCount": 4,
-          "latencyMs": 31,
+          "latencyMs": 24,
           "error": null
         },
         {
@@ -1143,7 +1143,7 @@
           "url": "https://www.economist.com/europe/rss.xml",
           "ok": true,
           "itemCount": 9,
-          "latencyMs": 38,
+          "latencyMs": 24,
           "error": null
         },
         {
@@ -1151,7 +1151,7 @@
           "url": "https://www.economist.com/united-states/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 62,
+          "latencyMs": 39,
           "error": null
         },
         {
@@ -1159,7 +1159,7 @@
           "url": "https://www.economist.com/culture/rss.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 597,
+          "latencyMs": 23,
           "error": null
         }
       ]
@@ -1186,7 +1186,7 @@
       "alternativeNote": "请通过 thetimes.com 官网或官方订阅客户端阅读。",
       "feeds": [],
       "runtimeStatus": "unavailable",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 0,
       "totalFeedCount": 0,
       "articleCount": 0,
@@ -1241,7 +1241,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 5,
       "totalFeedCount": 5,
       "articleCount": 36,
@@ -1251,7 +1251,7 @@
           "url": "https://feeds.skynews.com/feeds/rss/home.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 131,
+          "latencyMs": 108,
           "error": null
         },
         {
@@ -1259,7 +1259,7 @@
           "url": "https://feeds.skynews.com/feeds/rss/world.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 17,
+          "latencyMs": 94,
           "error": null
         },
         {
@@ -1267,7 +1267,7 @@
           "url": "https://feeds.skynews.com/feeds/rss/business.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 28,
+          "latencyMs": 45,
           "error": null
         },
         {
@@ -1275,7 +1275,7 @@
           "url": "https://feeds.skynews.com/feeds/rss/technology.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 27,
+          "latencyMs": 37,
           "error": null
         },
         {
@@ -1283,7 +1283,7 @@
           "url": "https://feeds.skynews.com/feeds/rss/us.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 18,
+          "latencyMs": 8,
           "error": null
         }
       ]
@@ -1331,17 +1331,17 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 4,
       "totalFeedCount": 4,
-      "articleCount": 38,
+      "articleCount": 39,
       "feedHealth": [
         {
           "label": "World",
           "url": "https://www.independent.co.uk/news/world/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 108,
+          "latencyMs": 47,
           "error": null
         },
         {
@@ -1349,15 +1349,15 @@
           "url": "https://www.independent.co.uk/news/business/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 71,
+          "latencyMs": 40,
           "error": null
         },
         {
           "label": "Tech",
           "url": "https://www.independent.co.uk/tech/rss",
           "ok": true,
-          "itemCount": 8,
-          "latencyMs": 121,
+          "itemCount": 9,
+          "latencyMs": 128,
           "error": null
         },
         {
@@ -1365,7 +1365,7 @@
           "url": "https://www.independent.co.uk/arts-entertainment/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 208,
+          "latencyMs": 124,
           "error": null
         }
       ]
@@ -1409,7 +1409,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 3,
       "totalFeedCount": 3,
       "articleCount": 27,
@@ -1419,7 +1419,7 @@
           "url": "https://www.lemonde.fr/en/rss/une.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 131,
+          "latencyMs": 21,
           "error": null
         },
         {
@@ -1427,7 +1427,7 @@
           "url": "https://www.lemonde.fr/international/rss_full.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 70,
+          "latencyMs": 15,
           "error": null
         },
         {
@@ -1435,7 +1435,7 @@
           "url": "https://www.lemonde.fr/economie/rss_full.xml",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 12,
+          "latencyMs": 5,
           "error": null
         }
       ]
@@ -1461,7 +1461,7 @@
       "alternativeNote": "可访问 afp.com/en 或 factcheck.afp.com 查看官网公开资讯与事实核查专栏。",
       "feeds": [],
       "runtimeStatus": "unavailable",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 0,
       "totalFeedCount": 0,
       "articleCount": 0,
@@ -1511,7 +1511,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 4,
       "totalFeedCount": 4,
       "articleCount": 32,
@@ -1521,7 +1521,7 @@
           "url": "https://www.france24.com/en/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 151,
+          "latencyMs": 26,
           "error": null
         },
         {
@@ -1529,7 +1529,7 @@
           "url": "https://www.france24.com/en/europe/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 218,
+          "latencyMs": 24,
           "error": null
         },
         {
@@ -1537,7 +1537,7 @@
           "url": "https://www.france24.com/en/business-tech/rss",
           "ok": true,
           "itemCount": 7,
-          "latencyMs": 106,
+          "latencyMs": 13,
           "error": null
         },
         {
@@ -1545,7 +1545,7 @@
           "url": "https://www.france24.com/en/culture/rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 129,
+          "latencyMs": 15,
           "error": null
         }
       ]
@@ -1599,17 +1599,17 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 5,
       "totalFeedCount": 5,
-      "articleCount": 41,
+      "articleCount": 42,
       "feedHealth": [
         {
           "label": "Top Stories",
           "url": "https://rss.dw.com/rdf/rss-en-top",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 2440,
+          "latencyMs": 19,
           "error": null
         },
         {
@@ -1617,7 +1617,7 @@
           "url": "https://rss.dw.com/rdf/rss-en-world",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 2257,
+          "latencyMs": 48,
           "error": null
         },
         {
@@ -1625,7 +1625,7 @@
           "url": "https://rss.dw.com/rdf/rss-en-eu",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 2193,
+          "latencyMs": 129,
           "error": null
         },
         {
@@ -1633,7 +1633,7 @@
           "url": "https://rss.dw.com/rdf/rss-en-bus",
           "ok": true,
           "itemCount": 8,
-          "latencyMs": 15,
+          "latencyMs": 13,
           "error": null
         },
         {
@@ -1641,7 +1641,7 @@
           "url": "https://rss.dw.com/rdf/rss-en-cul",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 18,
+          "latencyMs": 151,
           "error": null
         }
       ]
@@ -1689,17 +1689,17 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 4,
       "totalFeedCount": 4,
-      "articleCount": 34,
+      "articleCount": 28,
       "feedHealth": [
         {
           "label": "ZEIT Online",
           "url": "https://newsfeed.zeit.de/index",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 159,
+          "latencyMs": 13,
           "error": null
         },
         {
@@ -1707,7 +1707,7 @@
           "url": "https://newsfeed.zeit.de/politik/index",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 165,
+          "latencyMs": 8,
           "error": null
         },
         {
@@ -1715,7 +1715,7 @@
           "url": "https://newsfeed.zeit.de/wirtschaft/index",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 68,
+          "latencyMs": 4,
           "error": null
         },
         {
@@ -1723,7 +1723,7 @@
           "url": "https://newsfeed.zeit.de/digital/index",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 11,
+          "latencyMs": 5,
           "error": null
         }
       ]
@@ -1765,17 +1765,17 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 3,
       "totalFeedCount": 3,
-      "articleCount": 20,
+      "articleCount": 18,
       "feedHealth": [
         {
           "label": "International (EN)",
           "url": "https://www.spiegel.de/international/index.rss",
           "ok": true,
           "itemCount": 1,
-          "latencyMs": 477,
+          "latencyMs": 212,
           "error": null
         },
         {
@@ -1783,7 +1783,7 @@
           "url": "https://www.spiegel.de/schlagzeilen/index.rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 499,
+          "latencyMs": 202,
           "error": null
         },
         {
@@ -1791,7 +1791,7 @@
           "url": "https://www.spiegel.de/wirtschaft/index.rss",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 608,
+          "latencyMs": 202,
           "error": null
         }
       ]
@@ -1827,7 +1827,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 2,
       "totalFeedCount": 2,
       "articleCount": 20,
@@ -1837,7 +1837,7 @@
           "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 145,
+          "latencyMs": 40,
           "error": null
         },
         {
@@ -1845,7 +1845,7 @@
           "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 85,
+          "latencyMs": 31,
           "error": null
         }
       ]
@@ -1894,7 +1894,7 @@
         }
       ],
       "runtimeStatus": "active",
-      "lastVerifiedAt": "2026-12-31T07:20:06.341Z",
+      "lastVerifiedAt": "2026-12-31T08:57:05.171Z",
       "activeFeedCount": 4,
       "totalFeedCount": 4,
       "articleCount": 40,
@@ -1904,7 +1904,7 @@
           "url": "https://www.euronews.com/rss?level=theme&name=news",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 86,
+          "latencyMs": 21,
           "error": null
         },
         {
@@ -1912,7 +1912,7 @@
           "url": "https://www.euronews.com/rss?level=vertical&name=business",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 64,
+          "latencyMs": 11,
           "error": null
         },
         {
@@ -1920,7 +1920,7 @@
           "url": "https://www.euronews.com/rss?level=vertical&name=next",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 166,
+          "latencyMs": 96,
           "error": null
         },
         {
@@ -1928,7 +1928,7 @@
           "url": "https://www.euronews.com/rss?level=vertical&name=culture",
           "ok": true,
           "itemCount": 10,
-          "latencyMs": 136,
+          "latencyMs": 99,
           "error": null
         }
       ]
