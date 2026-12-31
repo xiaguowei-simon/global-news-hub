@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T13:02:03.243Z",
+  "updatedAt": "2026-12-31T14:58:49.200Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T13:02:03.243Z",
-      "articleCount": 839,
-      "clusterCount": 42,
-      "topHeadline": "Tour Bus Crash in Turkey Kills at Least 23",
-      "topHeadlineZh": "土耳其旅游巴士相撞事故造成至少 23 人死亡",
+      "generatedAt": "2026-12-31T14:58:49.200Z",
+      "articleCount": 842,
+      "clusterCount": 41,
+      "topHeadline": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+      "topHeadlineZh": "Reform表示将出售第四频道以帮助撤资BBC",
       "file": "./data/archives/2026-12-31.json"
     },
     {
