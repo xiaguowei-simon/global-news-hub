@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T14:58:49.200Z",
+  "updatedAt": "2026-12-31T16:57:06.717Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T14:58:49.200Z",
-      "articleCount": 842,
-      "clusterCount": 41,
-      "topHeadline": "Reform says it would sell Channel 4 to help fund stripped back BBC",
-      "topHeadlineZh": "Reform表示将出售第四频道以帮助撤资BBC",
+      "generatedAt": "2026-12-31T16:57:06.717Z",
+      "articleCount": 831,
+      "clusterCount": 37,
+      "topHeadline": "South Korean entrepreneur who transformed Fila into global group dies in Seoul",
+      "topHeadlineZh": null,
       "file": "./data/archives/2026-12-31.json"
     },
     {
