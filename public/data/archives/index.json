@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T20:49:00.936Z",
+  "updatedAt": "2026-12-31T22:45:56.764Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T20:49:00.936Z",
-      "articleCount": 824,
-      "clusterCount": 34,
-      "topHeadline": "'Concerned' Over Trump's Pressure on AI Trade, says Gary Gensler",
-      "topHeadlineZh": "加里·詹斯勒 (Gary Gensler) 表示“担心”特朗普对人工智能贸易的压力",
+      "generatedAt": "2026-12-31T22:45:56.764Z",
+      "articleCount": 835,
+      "clusterCount": 36,
+      "topHeadline": "Trump hikes Canada auto tariffs to 35%",
+      "topHeadlineZh": "特朗普将加拿大汽车关税提高至35%",
       "file": "./data/archives/2026-12-31.json"
     },
     {
