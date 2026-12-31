@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T10:55:25.088Z",
+  "updatedAt": "2026-12-31T13:02:03.243Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T10:55:25.088Z",
-      "articleCount": 840,
-      "clusterCount": 39,
-      "topHeadline": "Stock futures fall as traders limp into final trading day of 2026: Live updates",
-      "topHeadlineZh": "随着交易员步履蹒跚地进入 2026 年最后一个交易日，股票期货下跌：实时更新",
+      "generatedAt": "2026-12-31T13:02:03.243Z",
+      "articleCount": 839,
+      "clusterCount": 42,
+      "topHeadline": "Tour Bus Crash in Turkey Kills at Least 23",
+      "topHeadlineZh": "土耳其旅游巴士相撞事故造成至少 23 人死亡",
       "file": "./data/archives/2026-12-31.json"
     },
     {
