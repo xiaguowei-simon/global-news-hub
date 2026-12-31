@@ -33,6 +33,7 @@ interface HeaderProps {
   effectiveDark: boolean;
   onToggleTheme: () => void;
   translationMode: TranslationMode;
+  onCycleTranslationMode: () => void;
   onOpenSettings: () => void;
   canInstallPwa: boolean;
   onInstallPwa: () => void;
@@ -75,6 +76,7 @@ export function Header({
   effectiveDark,
   onToggleTheme,
   translationMode,
+  onCycleTranslationMode,
   onOpenSettings,
   canInstallPwa,
   onInstallPwa,
@@ -167,17 +169,19 @@ export function Header({
 
                 <button
                   type="button"
-                  onClick={onOpenSettings}
-                  title="中文辅助与缓存设置"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+                  onClick={onCycleTranslationMode}
+                  title="切换中英双语显示顺序（点击循环：中文优先 / 原文优先 / 仅原文）"
+                  className="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue-500/25 hover:bg-blue-500/40 border border-blue-300/30 text-white transition cursor-pointer"
                 >
                   <Languages className="w-3.5 h-3.5" />
-                  <span className="hidden lg:inline">
+                  <span className="text-[11px] font-medium">
                     {translationMode === 'off'
                       ? '仅原文'
-                      : translationMode === 'glossary'
-                      ? '术语辅助'
-                      : '自定义译文'}
+                      : translationMode === 'bilingual-en-first'
+                      ? '原文优先'
+                      : translationMode === 'custom-api'
+                      ? '自定义译文'
+                      : '中文实时'}
                   </span>
                 </button>
 

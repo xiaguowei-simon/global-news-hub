@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T08:57:05.171Z",
+  "updatedAt": "2026-12-31T10:11:38.324Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T08:57:05.171Z",
-      "articleCount": 703,
-      "clusterCount": 43,
-      "topHeadline": "Reform says it would sell Channel 4 to help fund stripped back BBC",
+      "generatedAt": "2026-12-31T10:11:38.324Z",
+      "articleCount": 709,
+      "clusterCount": 41,
+      "topHeadline": "Le Soudan et l’Ethiopie entraînés dans la spirale de la guerre",
+      "topHeadlineZh": "苏丹和埃塞俄比亚陷入战争漩涡",
       "file": "./data/archives/2026-12-31.json"
     },
     {
@@ -16,6 +17,7 @@
       "articleCount": 722,
       "clusterCount": 49,
       "topHeadline": "A.I. Threatens Encryption Standards in Wide Use by Businesses, N.S.A. Warns",
+      "topHeadlineZh": null,
       "file": "./data/archives/2026-12-30.json"
     },
     {
@@ -24,6 +26,7 @@
       "articleCount": 710,
       "clusterCount": 30,
       "topHeadline": "Three killed as nor’easter hits US east coast while powerful storms threaten west",
+      "topHeadlineZh": null,
       "file": "./data/archives/2026-12-29.json"
     },
     {
@@ -32,6 +35,7 @@
       "articleCount": 711,
       "clusterCount": 34,
       "topHeadline": "Trump says U.S. launched a ‘precision strike’ against Cuba",
+      "topHeadlineZh": null,
       "file": "./data/archives/2026-12-28.json"
     }
   ]

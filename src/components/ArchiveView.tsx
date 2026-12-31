@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Archive, Calendar, ExternalLink, Loader2 } from 'lucide-react';
-import type { ArchiveIndexEntry, NewsArticle, NewsSnapshot } from '../types/news';
+import type { ArchiveIndexEntry, NewsArticle, NewsSnapshot, TranslationMode } from '../types/news';
+import type { CachedTranslation } from '../lib/storage';
 import { formatExactTimestamp } from '../lib/formatters';
 import { CATEGORY_MAP } from '../types/news';
 
@@ -10,6 +11,8 @@ interface ArchiveViewProps {
   loadedArchive: NewsSnapshot | null;
   isLoadingArchive: boolean;
   onSelectArchive: (entry: ArchiveIndexEntry) => void;
+  translationMode: TranslationMode;
+  translationCache: Record<string, CachedTranslation>;
   onOpenArticle: (article: NewsArticle) => void;
 }
 
@@ -19,6 +22,8 @@ export function ArchiveView({
   loadedArchive,
   isLoadingArchive,
   onSelectArchive,
+  translationMode,
+  translationCache,
   onOpenArticle,
 }: ArchiveViewProps) {
   const [query, setQuery] = useState('');
@@ -26,10 +31,14 @@ export function ArchiveView({
   const filteredItems = (loadedArchive?.articles || []).filter((a) => {
     if (!query.trim()) return true;
     const q = query.toLowerCase();
+    const zhT = translationCache[a.id]?.titleZh ?? a.titleZh ?? '';
+    const zhS = translationCache[a.id]?.summaryZh ?? a.summaryZh ?? '';
     return (
       a.title.toLowerCase().includes(q) ||
+      zhT.toLowerCase().includes(q) ||
       a.sourceName.toLowerCase().includes(q) ||
-      a.summary.toLowerCase().includes(q)
+      a.summary.toLowerCase().includes(q) ||
+      zhS.toLowerCase().includes(q)
     );
   });
 
@@ -75,9 +84,12 @@ export function ArchiveView({
                       {entry.articleCount} 篇 · {entry.clusterCount} 组事件
                     </span>
                   </div>
-                  {entry.topHeadline && (
+                  {(entry.topHeadlineZh || entry.topHeadline) && (
                     <p className="mt-1.5 text-xs text-[var(--text-secondary)] line-clamp-2">
-                      头条：{entry.topHeadline}
+                      头条：
+                      {translationMode !== 'off' && entry.topHeadlineZh
+                        ? entry.topHeadlineZh
+                        : entry.topHeadline}
                     </p>
                   )}
                   {entry.isLocalOnly && (
@@ -125,41 +137,64 @@ export function ArchiveView({
             </div>
 
             <div className="divide-y divide-[var(--border-hairline)]">
-              {filteredItems.slice(0, 80).map((a) => (
-                <div key={a.id} className="py-3 flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)] mb-0.5">
-                      <span className="font-bold text-[var(--accent-blue)]">{a.sourceShortName}</span>
-                      <span>{CATEGORY_MAP[a.category]?.labelZh ?? a.category}</span>
-                      <span className="font-tabular">{formatExactTimestamp(a.publishedAt)}</span>
+              {filteredItems.slice(0, 80).map((a) => {
+                const zhT = translationCache[a.id]?.titleZh ?? a.titleZh;
+                const zhS = translationCache[a.id]?.summaryZh ?? a.summaryZh;
+                return (
+                  <div key={a.id} className="py-3 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--text-muted)] mb-0.5">
+                        <span className="font-bold text-[var(--accent-blue)]">
+                          {a.sourceShortName}
+                        </span>
+                        <span>{CATEGORY_MAP[a.category]?.labelZh ?? a.category}</span>
+                        <span className="font-tabular">{formatExactTimestamp(a.publishedAt)}</span>
+                      </div>
+                      {translationMode !== 'off' && zhT ? (
+                        <>
+                          <a
+                            href={a.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => onOpenArticle(a)}
+                            className="text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)] block"
+                          >
+                            {zhT}
+                          </a>
+                          <p className="font-editorial text-xs text-[var(--text-muted)] mt-0.5">
+                            {a.title}
+                          </p>
+                        </>
+                      ) : (
+                        <a
+                          href={a.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => onOpenArticle(a)}
+                          className="font-editorial text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)]"
+                        >
+                          {a.title}
+                        </a>
+                      )}
+                      {(zhS || a.summary) && (
+                        <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-2">
+                          {translationMode !== 'off' && zhS ? zhS : a.summary}
+                        </p>
+                      )}
                     </div>
                     <a
                       href={a.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => onOpenArticle(a)}
-                      className="font-editorial text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)]"
+                      className="p-1.5 text-[var(--text-muted)] hover:text-[var(--accent-blue)] shrink-0"
+                      title="阅读原文"
                     >
-                      {a.title}
+                      <ExternalLink className="w-4 h-4" />
                     </a>
-                    {a.summary && (
-                      <p className="mt-1 text-xs text-[var(--text-secondary)] line-clamp-2">
-                        {a.summary}
-                      </p>
-                    )}
                   </div>
-                  <a
-                    href={a.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => onOpenArticle(a)}
-                    className="p-1.5 text-[var(--text-muted)] hover:text-[var(--accent-blue)] shrink-0"
-                    title="阅读原文"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}

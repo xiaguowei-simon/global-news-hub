@@ -102,6 +102,7 @@ export interface NewsArticle {
   paywallType: 'free' | 'metered' | 'paywall';
   title: string;
   titleZh: string | null;
+  summaryZh?: string | null;
   translationMeta: TranslationMeta | null;
   summary: string;
   url: string;
@@ -139,6 +140,7 @@ export interface SnapshotStats {
   feedsAttempted: number;
   articleCount: number;
   clusterCount: number;
+  translatedCount?: number;
 }
 
 export interface NewsSnapshot {
@@ -165,6 +167,7 @@ export interface ArchiveIndexEntry {
   articleCount: number;
   clusterCount: number;
   topHeadline: string;
+  topHeadlineZh?: string | null;
   file: string;
   isLocalOnly?: boolean;
 }
@@ -178,6 +181,7 @@ export interface ArchiveIndexPayload {
 export interface ReadingHistoryEntry {
   articleId: string;
   title: string;
+  titleZh?: string | null;
   sourceName: string;
   sourceShortName: string;
   category: CategoryId;
@@ -211,7 +215,7 @@ export interface ClusterOverrideState {
   customClusters: CustomClusterDef[];
 }
 
-export type TranslationMode = 'off' | 'glossary' | 'custom-api';
+export type TranslationMode = 'bilingual-zh-first' | 'bilingual-en-first' | 'off' | 'custom-api';
 
 export interface TranslationSettings {
   mode: TranslationMode;

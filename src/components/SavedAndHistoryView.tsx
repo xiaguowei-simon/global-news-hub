@@ -16,7 +16,6 @@ interface SavedViewProps {
   clusterById: Record<string, EventCluster>;
   translationMode: TranslationMode;
   translationCache: Record<string, CachedTranslation>;
-  canCustomTranslate: boolean;
   onToggleBookmark: (article: NewsArticle) => void;
   onToggleRead: (articleId: string) => void;
   onOpenArticle: (article: NewsArticle) => void;
@@ -31,7 +30,6 @@ export function SavedView({
   clusterById,
   translationMode,
   translationCache,
-  canCustomTranslate,
   onToggleBookmark,
   onToggleRead,
   onOpenArticle,
@@ -95,7 +93,6 @@ export function SavedView({
               cluster={article.clusterId ? clusterById[article.clusterId] : undefined}
               translationMode={translationMode}
               cachedTranslation={translationCache[article.id]}
-              canCustomTranslate={canCustomTranslate}
               onToggleBookmark={onToggleBookmark}
               onToggleRead={onToggleRead}
               onOpenArticle={onOpenArticle}
@@ -162,14 +159,30 @@ export function HistoryView({ history, onClearHistory }: HistoryViewProps) {
                   <span>{CATEGORY_MAP[item.category]?.labelZh ?? item.category}</span>
                   <span className="font-tabular">阅读于 {formatExactTimestamp(item.readAt)}</span>
                 </div>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-editorial text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)]"
-                >
-                  {item.title}
-                </a>
+                {item.titleZh ? (
+                  <>
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)] block"
+                    >
+                      {item.titleZh}
+                    </a>
+                    <p className="font-editorial text-xs text-[var(--text-muted)] mt-0.5">
+                      {item.title}
+                    </p>
+                  </>
+                ) : (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-editorial text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)]"
+                  >
+                    {item.title}
+                  </a>
+                )}
               </div>
               <a
                 href={item.url}

@@ -19,6 +19,7 @@ const STORAGE_KEYS = {
 
 export interface CachedTranslation {
   titleZh: string;
+  summaryZh?: string | null;
   meta: TranslationMeta;
 }
 
@@ -48,7 +49,7 @@ export const DEFAULT_USER_STATE: UserPersistedState = {
     customClusters: [],
   },
   translationSettings: {
-    mode: 'glossary',
+    mode: 'bilingual-zh-first',
     providerType: 'libretranslate',
     endpointUrl: '',
     apiKey: '',
@@ -88,6 +89,12 @@ export function loadUserState(): UserPersistedState {
       translationSettings: {
         ...DEFAULT_USER_STATE.translationSettings,
         ...(parsed.translationSettings ?? {}),
+        // Migrate legacy v1 'glossary' mode to full bilingual Chinese-first live mode
+        mode:
+          (parsed.translationSettings?.mode as string) === 'glossary' ||
+          !parsed.translationSettings?.mode
+            ? 'bilingual-zh-first'
+            : parsed.translationSettings.mode,
       },
     };
   } catch {

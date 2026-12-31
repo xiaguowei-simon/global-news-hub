@@ -5,11 +5,6 @@ export interface GlossaryHint {
   zh: string;
 }
 
-/**
- * Curated offline bilingual terminology reference for international affairs,
- * macroeconomics, finance, and technology. Explicitly displayed as "术语参考"
- * — never impersonating a full headline translation.
- */
 const GLOSSARY_ENTRIES: Array<[RegExp, string, string]> = [
   [/\bFederal Reserve\b|\bthe Fed\b/i, 'Fed', '美联储'],
   [/\bEuropean Central Bank\b|\bECB\b/i, 'ECB', '欧洲央行'],
@@ -80,17 +75,52 @@ export function buildExternalTranslateUrl(
 }
 
 /**
- * Translates a single headline ONLY when the user explicitly configures a custom
- * translation endpoint (LibreTranslate or OpenAI-compatible API). Never fabricates
- * or fakes a translation when unconfigured.
+ * Browser-side real-time Chinese translation via CORS-enabled Google Translate
+ * public endpoint. Used automatically as real-time fallback for any article
+ * (e.g. historical archives) that does not yet have a pre-translated Chinese copy.
+ */
+export async function translateTextLiveToZh(
+  text: string,
+  sourceLang = 'auto'
+): Promise<string> {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const sl = ['en', 'fr', 'de', 'es'].includes(sourceLang) ? sourceLang : 'auto';
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(
+    sl
+  )}&tl=zh-CN&dt=t&q=${encodeURIComponent(clean)}`;
+
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`实时翻译服务返回 HTTP ${res.status}`);
+  }
+  const data = (await res.json()) as unknown[];
+  if (!Array.isArray(data) || !Array.isArray(data[0])) {
+    throw new Error('实时翻译返回格式异常');
+  }
+  const translated = (data[0] as Array<unknown[]>)
+    .map((seg) => (Array.isArray(seg) && typeof seg[0] === 'string' ? seg[0] : ''))
+    .join('')
+    .trim();
+  if (!translated) {
+    throw new Error('未获取到有效中文译文');
+  }
+  return translated;
+}
+
+/**
+ * Translates a single headline via user-configured custom API (LibreTranslate or
+ * OpenAI-compatible). Never fabricates translations when unconfigured.
  */
 export async function translateHeadlineViaCustomApi(
   article: NewsArticle,
   settings: TranslationSettings
-): Promise<{ titleZh: string; meta: TranslationMeta }> {
+): Promise<{ titleZh: string; summaryZh?: string | null; meta: TranslationMeta }> {
   const endpoint = settings.endpointUrl.trim();
   if (!endpoint) {
-    throw new Error('尚未配置自定义翻译接口地址。可在设置中填写自建 LibreTranslate 或兼容接口，或直接使用原文/术语辅助。');
+    throw new Error(
+      '尚未配置自定义翻译接口地址。可在设置中填写自建 LibreTranslate 或兼容接口，或直接使用内置实时中文翻译。'
+    );
   }
 
   if (settings.providerType === 'libretranslate') {
@@ -120,7 +150,6 @@ export async function translateHeadlineViaCustomApi(
     };
   }
 
-  // OpenAI-compatible chat completions endpoint
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
   };
@@ -155,6 +184,40 @@ export async function translateHeadlineViaCustomApi(
     titleZh: translated,
     meta: {
       provider: `自定义 API (${settings.model || 'LLM'})`,
+      translatedAt: new Date().toISOString(),
+    },
+  };
+}
+
+/**
+ * Unified real-time article translation: uses custom API when explicitly
+ * configured, otherwise calls live Google Translate directly for both title & summary.
+ */
+export async function translateArticleRealtime(
+  article: NewsArticle,
+  settings: TranslationSettings
+): Promise<{ titleZh: string; summaryZh: string | null; meta: TranslationMeta }> {
+  if (settings.mode === 'custom-api' && settings.endpointUrl.trim()) {
+    const custom = await translateHeadlineViaCustomApi(article, settings);
+    return {
+      titleZh: custom.titleZh,
+      summaryZh: custom.summaryZh ?? article.summaryZh ?? null,
+      meta: custom.meta,
+    };
+  }
+
+  const [titleZh, summaryZh] = await Promise.all([
+    translateTextLiveToZh(article.title, article.language),
+    article.summary
+      ? translateTextLiveToZh(article.summary, article.language).catch(() => null)
+      : Promise.resolve(null),
+  ]);
+
+  return {
+    titleZh,
+    summaryZh,
+    meta: {
+      provider: 'Google 实时机器翻译（客户端实时）',
       translatedAt: new Date().toISOString(),
     },
   };

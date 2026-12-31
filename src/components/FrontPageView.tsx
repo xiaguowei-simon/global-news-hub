@@ -20,7 +20,6 @@ interface FrontPageViewProps {
   bookmarks: Record<string, NewsArticle>;
   translationMode: TranslationMode;
   translationCache: Record<string, CachedTranslation>;
-  canCustomTranslate: boolean;
   onSelectCategory: (cat: CategoryId) => void;
   onToggleBookmark: (article: NewsArticle) => void;
   onToggleRead: (articleId: string) => void;
@@ -41,7 +40,6 @@ export function FrontPageView({
   bookmarks,
   translationMode,
   translationCache,
-  canCustomTranslate,
   onSelectCategory,
   onToggleBookmark,
   onToggleRead,
@@ -58,7 +56,6 @@ export function FrontPageView({
     cluster: article.clusterId ? clusterById[article.clusterId] : undefined,
     translationMode,
     cachedTranslation: translationCache[article.id],
-    canCustomTranslate,
     onToggleBookmark,
     onToggleRead,
     onOpenArticle,
@@ -125,24 +122,27 @@ export function FrontPageView({
             <span>突发快讯 · Breaking Wire</span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-            {breakingArticles.map((a) => (
-              <a
-                key={a.id}
-                href={a.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => onOpenArticle(a)}
-                className="flex items-start justify-between gap-2 text-xs sm:text-sm hover:text-[var(--accent-red)] transition"
-              >
-                <span className="font-medium line-clamp-1">
-                  <strong className="text-[var(--accent-red)] mr-1.5">{a.sourceShortName}</strong>
-                  {a.title}
-                </span>
-                <span className="text-[11px] text-[var(--text-muted)] font-tabular shrink-0">
-                  {formatRelativeTime(a.publishedAt)}
-                </span>
-              </a>
-            ))}
+            {breakingArticles.map((a) => {
+              const zh = translationCache[a.id]?.titleZh ?? a.titleZh;
+              return (
+                <a
+                  key={a.id}
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => onOpenArticle(a)}
+                  className="flex items-start justify-between gap-2 text-xs sm:text-sm hover:text-[var(--accent-red)] transition"
+                >
+                  <span className="font-medium line-clamp-1">
+                    <strong className="text-[var(--accent-red)] mr-1.5">{a.sourceShortName}</strong>
+                    {translationMode !== 'off' && zh ? zh : a.title}
+                  </span>
+                  <span className="text-[11px] text-[var(--text-muted)] font-tabular shrink-0">
+                    {formatRelativeTime(a.publishedAt)}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
       )}
@@ -199,12 +199,18 @@ export function FrontPageView({
                       className="w-full py-2.5 first:pt-0 last:pb-0 text-left flex items-start justify-between gap-3 group cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <p className="font-editorial text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] line-clamp-2">
-                          {cl.title}
-                        </p>
-                        {cl.titleZh && (
-                          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                            {cl.titleZh}
+                        {translationMode !== 'off' && cl.titleZh ? (
+                          <>
+                            <p className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] line-clamp-2">
+                              {cl.titleZh}
+                            </p>
+                            <p className="font-editorial text-xs text-[var(--text-muted)] mt-0.5 line-clamp-1">
+                              {cl.title}
+                            </p>
+                          </>
+                        ) : (
+                          <p className="font-editorial text-sm font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-blue)] line-clamp-2">
+                            {cl.title}
                           </p>
                         )}
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">

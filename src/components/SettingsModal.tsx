@@ -59,18 +59,19 @@ export function SettingsModal({
         <section className="space-y-3">
           <div className="flex items-center gap-2 text-sm font-bold">
             <Languages className="w-4 h-4 text-[var(--accent-blue)]" />
-            <h3>中文阅读辅助（绝不伪造 AI 翻译）</h3>
+            <h3>全量新闻中文实时翻译设置</h3>
           </div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-            始终保留英文/外文原始标题。未配置翻译服务时正常显示原文，不会假装已完成 AI 翻译，亦不强制依赖任何付费 API。
+            每 2 小时同步官方 RSS 时已自动按原语种（英/法/德/西）将 100% 标题、摘要与多源事件实时译为中文，始终保留外文原标题对照；若浏览旧归档缺失译文，浏览器亦会自动触发实时翻译并本地缓存。
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             {(
               [
-                ['off', '仅显示原文', '保持最纯净的外文原版编辑部体验'],
-                ['glossary', '本地术语提示', '离线匹配央行/地缘/科技高频术语（推荐）'],
-                ['custom-api', '自定义翻译接口', '可选自建 LibreTranslate 或兼容接口'],
+                ['bilingual-zh-first', '中文优先双语（推荐）', '中文主标题与摘要置顶，下方保留英文/欧洲原文对照'],
+                ['bilingual-en-first', '原文优先双语', '外文原标题置顶，下方紧跟实时中文译文与摘要'],
+                ['off', '仅显示原文', '隐藏中文译文，还原纯粹原版国际报刊排版'],
+                ['custom-api', '自定义翻译接口', '可选配置个人 LibreTranslate 或 OpenAI 兼容 API'],
               ] as Array<[TranslationMode, string, string]>
             ).map(([m, label, desc]) => (
               <button

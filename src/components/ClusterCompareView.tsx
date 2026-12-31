@@ -14,7 +14,9 @@ import {
   type CategoryId,
   type EventCluster,
   type NewsArticle,
+  type TranslationMode,
 } from '../types/news';
+import type { CachedTranslation } from '../lib/storage';
 import { formatExactTimestamp, formatPaywallLabel } from '../lib/formatters';
 import { getContentTypeBadge } from '../lib/clustering';
 
@@ -28,6 +30,8 @@ interface ClusterCompareViewProps {
   onCreateCustomCluster: (title: string, category: CategoryId, keywords: string[]) => void;
   onTrackCluster: (cluster: EventCluster) => void;
   trackedClusterIds: Set<string>;
+  translationMode: TranslationMode;
+  translationCache: Record<string, CachedTranslation>;
   onOpenArticle: (article: NewsArticle) => void;
 }
 
@@ -41,6 +45,8 @@ export function ClusterCompareView({
   onCreateCustomCluster,
   onTrackCluster,
   trackedClusterIds,
+  translationMode,
+  translationCache,
   onOpenArticle,
 }: ClusterCompareViewProps) {
   const [search, setSearch] = useState('');
@@ -189,13 +195,19 @@ export function ClusterCompareView({
                         </span>
                       )}
                     </div>
-                    <h3 className="font-editorial text-sm font-bold text-[var(--text-primary)] line-clamp-2">
-                      {c.title}
-                    </h3>
-                    {c.titleZh && (
-                      <p className="text-xs text-[var(--text-secondary)] mt-1 line-clamp-1">
-                        {c.titleZh}
-                      </p>
+                    {translationMode !== 'off' && c.titleZh ? (
+                      <>
+                        <h3 className="text-sm font-bold text-[var(--text-primary)] line-clamp-2">
+                          {c.titleZh}
+                        </h3>
+                        <p className="font-editorial text-xs text-[var(--text-muted)] mt-1 line-clamp-1">
+                          {c.title}
+                        </p>
+                      </>
+                    ) : (
+                      <h3 className="font-editorial text-sm font-bold text-[var(--text-primary)] line-clamp-2">
+                        {c.title}
+                      </h3>
                     )}
                     <div className="mt-2 flex flex-wrap gap-1">
                       {c.keywords.slice(0, 4).map((kw) => (
@@ -283,13 +295,19 @@ export function ClusterCompareView({
                   </div>
                 ) : (
                   <>
-                    <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
-                      {activeCluster.title}
-                    </h2>
-                    {activeCluster.titleZh && (
-                      <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                        {activeCluster.titleZh}
-                      </p>
+                    {translationMode !== 'off' && activeCluster.titleZh ? (
+                      <>
+                        <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                          {activeCluster.titleZh}
+                        </h2>
+                        <p className="mt-1 font-editorial text-sm text-[var(--text-muted)]">
+                          {activeCluster.title}
+                        </p>
+                      </>
+                    ) : (
+                      <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+                        {activeCluster.title}
+                      </h2>
                     )}
                   </>
                 )}
@@ -347,23 +365,50 @@ export function ClusterCompareView({
                               </span>
                             </div>
 
-                            <h4 className="font-editorial text-base font-bold text-[var(--text-primary)]">
-                              <a
-                                href={article.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => onOpenArticle(article)}
-                                className="hover:text-[var(--accent-blue)]"
-                              >
-                                {article.title}
-                              </a>
-                            </h4>
+                            {(() => {
+                              const zhTitle = translationCache[article.id]?.titleZh ?? article.titleZh;
+                              const zhSum = translationCache[article.id]?.summaryZh ?? article.summaryZh;
+                              return (
+                                <>
+                                  {translationMode !== 'off' && zhTitle ? (
+                                    <>
+                                      <h4 className="text-base font-bold text-[var(--text-primary)]">
+                                        <a
+                                          href={article.url}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={() => onOpenArticle(article)}
+                                          className="hover:text-[var(--accent-blue)]"
+                                        >
+                                          {zhTitle}
+                                        </a>
+                                      </h4>
+                                      <p className="font-editorial text-xs text-[var(--text-muted)] mt-0.5">
+                                        {article.title}
+                                      </p>
+                                    </>
+                                  ) : (
+                                    <h4 className="font-editorial text-base font-bold text-[var(--text-primary)]">
+                                      <a
+                                        href={article.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => onOpenArticle(article)}
+                                        className="hover:text-[var(--accent-blue)]"
+                                      >
+                                        {article.title}
+                                      </a>
+                                    </h4>
+                                  )}
 
-                            {article.summary && (
-                              <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
-                                {article.summary}
-                              </p>
-                            )}
+                                  {(zhSum || article.summary) && (
+                                    <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
+                                      {translationMode !== 'off' && zhSum ? zhSum : article.summary}
+                                    </p>
+                                  )}
+                                </>
+                              );
+                            })()}
 
                             <div className="mt-2.5 flex items-center justify-between gap-2 text-xs">
                               <button

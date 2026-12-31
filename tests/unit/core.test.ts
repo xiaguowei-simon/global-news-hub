@@ -244,4 +244,21 @@ describe('Honest Chinese Reading Assistance', () => {
 
     expect(buildExternalTranslateUrl('Hello world', 'google')).toContain('translate.google.com');
   });
+
+  it('ensures 100% of live snapshot and demo snapshot articles have real Chinese titles', () => {
+    const latestPath = path.resolve(process.cwd(), 'public/data/latest.json');
+    const latest = JSON.parse(fs.readFileSync(latestPath, 'utf8'));
+    expect(latest.articles.length).toBeGreaterThan(0);
+    const missingLive = latest.articles.filter(
+      (a: { titleZh?: string | null }) => !a.titleZh || !a.titleZh.trim()
+    );
+    expect(missingLive.length).toBe(0);
+
+    const demoPath = path.resolve(process.cwd(), 'public/data/demo.json');
+    const demo = JSON.parse(fs.readFileSync(demoPath, 'utf8'));
+    const missingDemo = demo.articles.filter(
+      (a: { titleZh?: string | null; summaryZh?: string | null }) => !a.titleZh || !a.summaryZh
+    );
+    expect(missingDemo.length).toBe(0);
+  });
 });

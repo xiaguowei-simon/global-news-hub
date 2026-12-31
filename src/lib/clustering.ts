@@ -153,7 +153,7 @@ export function matchTrackedEventArticles(
     .filter((a) => {
       if (event.linkedClusterId && a.clusterId === event.linkedClusterId) return true;
       if (kwList.length === 0) return false;
-      const hay = `${a.title} ${a.titleZh || ''} ${a.summary} ${a.tags.join(' ')}`.toLowerCase();
+      const hay = `${a.title} ${a.titleZh || ''} ${a.summary} ${a.summaryZh || ''} ${a.tags.join(' ')}`.toLowerCase();
       return kwList.some((kw) => hay.includes(kw));
     })
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));

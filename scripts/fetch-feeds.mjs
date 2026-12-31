@@ -4,6 +4,11 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { XMLParser } from 'fast-xml-parser';
+import {
+  cacheKey,
+  normalizeForCache,
+  translateAllWithCache,
+} from './translate-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -12,7 +17,7 @@ const DATA_DIR = path.join(ROOT, 'public', 'data');
 const ARCHIVES_DIR = path.join(DATA_DIR, 'archives');
 
 const USER_AGENT =
-  'GlobalNewsHub/1.0 (+https://xiaguowei-simon.github.io/global-news-hub/; personal-research-rss-reader)';
+  'GlobalNewsHub/1.1 (+https://xiaguowei-simon.github.io/global-news-hub/; personal-research-rss-reader)';
 const FETCH_TIMEOUT_MS = 12000;
 const MAX_RETRIES = 2;
 const CONCURRENCY = 6;
@@ -21,6 +26,7 @@ const MAX_ARTICLE_AGE_DAYS = 14;
 const MAX_ARCHIVE_DAYS = 30;
 
 const VERIFY_ONLY = process.argv.includes('--verify-only');
+const SKIP_TRANSLATE = process.argv.includes('--skip-translate');
 
 const xmlParser = new XMLParser({
   ignoreAttributes: false,
@@ -103,7 +109,12 @@ function extractImage(item) {
   const tryUrl = (val) => {
     if (typeof val !== 'string') return null;
     const clean = val.trim();
-    if (/^https?:\/\/.+\.(jpg|jpeg|png|webp|avif|gif)(\?.*)?$/i.test(clean) || /^https?:\/\/(ichef\.bbci|i\.guim|static01\.nyt|images\.wsj|assets\.bwbx|s\.france24|static\.dw|img\.zeit|cdn\.prod\.www\.spiegel|imagenes\.elpais|static\.euronews|e3\.365dm|image\.cnbcfm|api\.time|media\.npr|media\.newyorker|www\.ft\.com\/__origami|www\.economist\.com\/cdn-cgi)/i.test(clean)) {
+    if (
+      /^https?:\/\/.+\.(jpg|jpeg|png|webp|avif|gif)(\?.*)?$/i.test(clean) ||
+      /^https?:\/\/(ichef\.bbci|i\.guim|static01\.nyt|images\.wsj|assets\.bwbx|s\.france24|static\.dw|img\.zeit|cdn\.prod\.www\.spiegel|imagenes\.elpais|static\.euronews|e3\.365dm|image\.cnbcfm|api\.time|media\.npr|media\.newyorker|www\.ft\.com\/__origami|www\.economist\.com\/cdn-cgi)/i.test(
+        clean
+      )
+    ) {
       return clean;
     }
     return null;
@@ -119,12 +130,12 @@ function extractImage(item) {
     const url = m['@_url'] || m['@_href'];
     const type = String(m['@_type'] || '');
     if (url && (!type || type.startsWith('image/'))) {
-      const valid = tryUrl(url) || (type.startsWith('image/') && /^https?:\/\//i.test(url) ? url : null);
+      const valid =
+        tryUrl(url) || (type.startsWith('image/') && /^https?:\/\//i.test(url) ? url : null);
       if (valid) return valid;
     }
   }
 
-  // Also check media:group
   const group = item['media:group'];
   if (group && typeof group === 'object') {
     const nested = [].concat(group['media:content'] || []).concat(group['media:thumbnail'] || []);
@@ -143,6 +154,15 @@ function extractCategories(item) {
     .map((c) => stripHtml(textOf(c)))
     .filter(Boolean)
     .slice(0, 6);
+}
+
+function detectFeedLanguage(source, feed) {
+  const label = String(feed.label || '');
+  if (/\(FR\)/i.test(label)) return 'fr';
+  if (/\(DE\)/i.test(label)) return 'de';
+  if (/\(ES\)/i.test(label)) return 'es';
+  if (/\(EN\)|English/i.test(label)) return 'en';
+  return source.language || 'en';
 }
 
 function classifyContentType(title, url, rawCategories, feedLabel) {
@@ -206,11 +226,9 @@ export function clusterArticles(articles) {
   const totalDocs = Math.max(articles.length, 1);
   const idf = (t) => Math.log(1 + totalDocs / (docFreq.get(t) || 1));
 
-  // Build adjacency for articles from different outlets within 48 hours
   const clusters = [];
   const assigned = new Set();
 
-  // Sort newest first so cluster anchor is current
   const sorted = [...articles].sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   );
@@ -247,7 +265,6 @@ export function clusterArticles(articles) {
       for (const t of union) unionWeight += idf(t);
       const weightedSim = unionWeight > 0 ? overlapWeight / unionWeight : 0;
 
-      // Require strong lexical alignment so unrelated articles are never forced together
       const strongMatch =
         (overlap.length >= 3 && weightedSim >= 0.24) ||
         (overlap.length >= 2 && weightedSim >= 0.34 && overlapWeight >= 5.2);
@@ -283,7 +300,6 @@ export function clusterArticles(articles) {
         .slice(0, 6)
         .map(([k]) => k);
 
-      // Determine dominant category
       const catCounts = new Map();
       for (const m of members) {
         catCounts.set(m.category, (catCounts.get(m.category) || 0) + 1);
@@ -294,7 +310,7 @@ export function clusterArticles(articles) {
       clusters.push({
         id: clusterId,
         title: seed.title,
-        titleZh: null,
+        titleZh: seed.titleZh || null,
         keywords,
         category: primaryCategory,
         articleIds: members.map((m) => m.id),
@@ -351,6 +367,7 @@ export function parseFeedXml(xmlText, source, feed, nowMs = Date.now()) {
 
   const cutoffMs = nowMs - MAX_ARTICLE_AGE_DAYS * 24 * 3600 * 1000;
   const results = [];
+  const itemLang = detectFeedLanguage(source, feed);
 
   for (const item of rawItems) {
     if (!item || typeof item !== 'object') continue;
@@ -378,7 +395,6 @@ export function parseFeedXml(xmlText, source, feed, nowMs = Date.now()) {
     if (summary.length > 260) {
       summary = `${summary.slice(0, 257).trimEnd()}…`;
     }
-    // Avoid repeating title verbatim as summary
     if (summary.toLowerCase() === title.toLowerCase()) {
       summary = '';
     }
@@ -403,10 +419,11 @@ export function parseFeedXml(xmlText, source, feed, nowMs = Date.now()) {
       country: source.country,
       countryZh: source.countryZh,
       region: source.region,
-      language: source.language,
+      language: itemLang,
       paywallType: source.paywallType,
       title,
       titleZh: null,
+      summaryZh: null,
       translationMeta: null,
       summary,
       url,
@@ -441,6 +458,78 @@ async function runPool(tasks, concurrency) {
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, worker));
   return out;
+}
+
+async function loadExistingTranslationCache() {
+  const cache = new Map();
+  try {
+    const prevRaw = await fs.readFile(path.join(DATA_DIR, 'latest.json'), 'utf8');
+    const prev = JSON.parse(prevRaw);
+    for (const a of prev.articles || []) {
+      const lang = ['en', 'fr', 'de', 'es'].includes(a.language) ? a.language : 'en';
+      if (a.title && a.titleZh) {
+        cache.set(cacheKey(lang, a.title), a.titleZh);
+      }
+      if (a.summary && a.summaryZh) {
+        cache.set(cacheKey(lang, a.summary), a.summaryZh);
+      }
+    }
+  } catch {
+    // First run or no prior cache
+  }
+  return cache;
+}
+
+async function translateArticlesAndClusters(articles, clusters, nowIso) {
+  const existingCache = await loadExistingTranslationCache();
+  const requests = [];
+
+  for (const a of articles) {
+    requests.push({ lang: a.language, text: a.title });
+    if (a.summary) {
+      requests.push({ lang: a.language, text: a.summary });
+    }
+  }
+
+  const started = Date.now();
+  const { cache, cacheHits, translatedFresh, batches } = await translateAllWithCache(
+    requests,
+    existingCache
+  );
+
+  let translatedTitles = 0;
+  for (const a of articles) {
+    const lang = ['en', 'fr', 'de', 'es'].includes(a.language) ? a.language : 'en';
+    const tZh = cache.get(cacheKey(lang, a.title)) || null;
+    const sZh = a.summary ? cache.get(cacheKey(lang, a.summary)) || null : null;
+
+    if (tZh) {
+      a.titleZh = tZh;
+      a.summaryZh = sZh;
+      a.translationMeta = {
+        provider: 'Google 实时机器翻译（自动同步）',
+        translatedAt: nowIso,
+      };
+      translatedTitles++;
+    }
+  }
+
+  const articleById = new Map(articles.map((a) => [a.id, a]));
+  for (const c of clusters) {
+    const lead = articleById.get(c.articleIds[0]);
+    if (lead?.titleZh) {
+      c.titleZh = lead.titleZh;
+    } else {
+      const k = cacheKey('en', normalizeForCache(c.title));
+      c.titleZh = cache.get(k) || null;
+    }
+  }
+
+  console.log(
+    `[GlobalNewsHub] Translation complete in ${((Date.now() - started) / 1000).toFixed(
+      1
+    )}s: ${translatedTitles}/${articles.length} headlines translated (cache hits: ${cacheHits}, fresh: ${translatedFresh}, batches: ${batches}).`
+  );
 }
 
 async function main() {
@@ -495,7 +584,6 @@ async function main() {
     CONCURRENCY
   );
 
-  // Deduplicate articles globally by canonical URL and per-source normalized title
   const seenUrls = new Set();
   const seenSourceTitles = new Set();
   const articles = [];
@@ -511,10 +599,8 @@ async function main() {
     }
   }
 
-  // Sort newest first
   articles.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
-  // Build per-source runtime status summary
   const sourceStatuses = catalog.map((source) => {
     const checks = feedResults.filter((r) => r.sourceId === source.id);
     const okChecks = checks.filter((c) => c.ok);
@@ -544,8 +630,11 @@ async function main() {
     };
   });
 
-  // Cluster cross-outlet events
   const clusters = clusterArticles(articles);
+
+  if (!VERIFY_ONLY && !SKIP_TRANSLATE) {
+    await translateArticlesAndClusters(articles, clusters, nowIso);
+  }
 
   const okFeeds = feedResults.filter((r) => r.ok).length;
   console.log(
@@ -571,22 +660,32 @@ async function main() {
     date: todayStr,
     stats: {
       totalOutlets: catalog.length,
-      activeOutlets: sourceStatuses.filter((s) => s.runtimeStatus === 'active' || s.runtimeStatus === 'partial').length,
+      activeOutlets: sourceStatuses.filter(
+        (s) => s.runtimeStatus === 'active' || s.runtimeStatus === 'partial'
+      ).length,
       unavailableOutlets: sourceStatuses.filter((s) => s.status === 'unavailable').length,
       feedsSucceeded: okFeeds,
       feedsAttempted: feedResults.length,
       articleCount: articles.length,
       clusterCount: clusters.length,
+      translatedCount: articles.filter((a) => Boolean(a.titleZh)).length,
     },
     articles,
     clusters,
   };
 
-  await fs.writeFile(path.join(DATA_DIR, 'sources.json'), JSON.stringify({
-    schemaVersion: 1,
-    updatedAt: nowIso,
-    sources: sourceStatuses,
-  }, null, 2));
+  await fs.writeFile(
+    path.join(DATA_DIR, 'sources.json'),
+    JSON.stringify(
+      {
+        schemaVersion: 1,
+        updatedAt: nowIso,
+        sources: sourceStatuses,
+      },
+      null,
+      2
+    )
+  );
 
   await fs.writeFile(path.join(DATA_DIR, 'latest.json'), JSON.stringify(snapshot, null, 2));
   await fs.writeFile(
@@ -594,7 +693,6 @@ async function main() {
     JSON.stringify(snapshot, null, 2)
   );
 
-  // Update archive index (keep last 30 days)
   const files = (await fs.readdir(ARCHIVES_DIR))
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
     .sort()
@@ -614,6 +712,7 @@ async function main() {
       articleCount: raw.articles?.length || 0,
       clusterCount: raw.clusters?.length || 0,
       topHeadline: raw.articles?.[0]?.title || '',
+      topHeadlineZh: raw.articles?.[0]?.titleZh || null,
       file: `./data/archives/${file}`,
     });
   }
@@ -623,7 +722,9 @@ async function main() {
     JSON.stringify({ schemaVersion: 1, updatedAt: nowIso, archives: archiveEntries }, null, 2)
   );
 
-  console.log(`[GlobalNewsHub] Wrote public/data/latest.json, sources.json, and archive ${todayStr}.json`);
+  console.log(
+    `[GlobalNewsHub] Wrote public/data/latest.json, sources.json, and archive ${todayStr}.json`
+  );
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ExternalLink, Plus, Radar, Trash2 } from 'lucide-react';
-import type { EventCluster, NewsArticle, TrackedEvent } from '../types/news';
+import type { EventCluster, NewsArticle, TrackedEvent, TranslationMode } from '../types/news';
+import type { CachedTranslation } from '../lib/storage';
 import { matchTrackedEventArticles } from '../lib/clustering';
 import { formatExactTimestamp } from '../lib/formatters';
 
@@ -11,6 +12,8 @@ interface EventTrackerViewProps {
   onAddTrackedEvent: (title: string, keywords: string[], notes: string) => void;
   onRemoveTrackedEvent: (id: string) => void;
   onTrackCluster: (cluster: EventCluster) => void;
+  translationMode: TranslationMode;
+  translationCache: Record<string, CachedTranslation>;
   onOpenArticle: (article: NewsArticle) => void;
 }
 
@@ -21,6 +24,8 @@ export function EventTrackerView({
   onAddTrackedEvent,
   onRemoveTrackedEvent,
   onTrackCluster,
+  translationMode,
+  translationCache,
   onOpenArticle,
 }: EventTrackerViewProps) {
   const [title, setTitle] = useState('');
@@ -104,7 +109,9 @@ export function EventTrackerView({
                   className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-page)] hover:border-[var(--accent-blue)] text-xs text-left cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 text-[var(--accent-blue)] shrink-0" />
-                  <span className="line-clamp-1 max-w-[260px]">{c.title}</span>
+                  <span className="line-clamp-1 max-w-[260px]">
+                    {translationMode !== 'off' && c.titleZh ? c.titleZh : c.title}
+                  </span>
                   <span className="text-[10px] text-[var(--accent-blue)] font-semibold shrink-0">
                     ({c.sourceCount}家)
                   </span>
@@ -183,16 +190,28 @@ export function EventTrackerView({
                           <span className="font-bold text-[var(--accent-blue)]">{a.sourceName}</span>
                           <span>· {a.angleLabel}</span>
                         </div>
-                        <a
-                          href={a.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => onOpenArticle(a)}
-                          className="font-editorial text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)] inline-flex items-center gap-1 mt-0.5"
-                        >
-                          <span>{a.title}</span>
-                          <ExternalLink className="w-3 h-3 shrink-0" />
-                        </a>
+                        {(() => {
+                          const zh = translationCache[a.id]?.titleZh ?? a.titleZh;
+                          return (
+                            <>
+                              <a
+                                href={a.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => onOpenArticle(a)}
+                                className="text-sm sm:text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent-blue)] inline-flex items-center gap-1 mt-0.5"
+                              >
+                                <span>{translationMode !== 'off' && zh ? zh : a.title}</span>
+                                <ExternalLink className="w-3 h-3 shrink-0" />
+                              </a>
+                              {translationMode !== 'off' && zh && (
+                                <p className="font-editorial text-xs text-[var(--text-muted)] mt-0.5">
+                                  {a.title}
+                                </p>
+                              )}
+                            </>
+                          );
+                        })()}
                       </li>
                     ))}
                   </ol>

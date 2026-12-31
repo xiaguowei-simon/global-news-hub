@@ -27,7 +27,7 @@ import {
   loadSourcesCatalog,
 } from './lib/dataService';
 import { resolveClustersWithOverrides } from './lib/clustering';
-import { translateHeadlineViaCustomApi } from './lib/translation';
+import { translateArticleRealtime } from './lib/translation';
 import { Header } from './components/Header';
 import { FilterBar, INITIAL_FILTERS, type FilterState } from './components/FilterBar';
 import { FrontPageView } from './components/FrontPageView';
@@ -195,7 +195,8 @@ export function App() {
 
       if (q) {
         const cachedZh = translationCache[a.id]?.titleZh || '';
-        const haystack = `${a.title} ${a.titleZh || ''} ${cachedZh} ${a.summary} ${a.sourceName} ${a.sourceZhName} ${a.tags.join(' ')}`.toLowerCase();
+        const cachedSumZh = translationCache[a.id]?.summaryZh || '';
+        const haystack = `${a.title} ${a.titleZh || ''} ${cachedZh} ${a.summary} ${a.summaryZh || ''} ${cachedSumZh} ${a.sourceName} ${a.sourceZhName} ${a.tags.join(' ')}`.toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
@@ -233,6 +234,22 @@ export function App() {
     });
   };
 
+  const handleCycleTranslationMode = () => {
+    setUserState((prev) => {
+      const order: Array<UserPersistedState['translationSettings']['mode']> = [
+        'bilingual-zh-first',
+        'bilingual-en-first',
+        'off',
+      ];
+      const curIdx = order.indexOf(prev.translationSettings.mode);
+      const nextMode = order[(curIdx + 1) % order.length];
+      return {
+        ...prev,
+        translationSettings: { ...prev.translationSettings, mode: nextMode },
+      };
+    });
+  };
+
   const handleOpenArticle = (article: NewsArticle) => {
     setUserState((prev) => {
       const readIds = prev.readIds.includes(article.id)
@@ -242,6 +259,7 @@ export function App() {
       const entry = {
         articleId: article.id,
         title: article.title,
+        titleZh: translationCache[article.id]?.titleZh ?? article.titleZh ?? null,
         sourceName: article.sourceName,
         sourceShortName: article.sourceShortName,
         category: article.category,
@@ -368,19 +386,53 @@ export function App() {
     }
   };
 
-  const handleRequestTranslate = async (article: NewsArticle) => {
-    const result = await translateHeadlineViaCustomApi(
-      article,
-      userState.translationSettings
-    );
-    const nextCache = {
-      ...translationCache,
-      [article.id]: result,
+  const handleRequestTranslate = useCallback(
+    async (article: NewsArticle) => {
+      const result = await translateArticleRealtime(
+        article,
+        userState.translationSettings
+      );
+      setTranslationCache((prev) => {
+        const nextCache = { ...prev, [article.id]: result };
+        saveTranslationCache(nextCache);
+        return nextCache;
+      });
+      setCacheStats(getCacheStats());
+    },
+    [userState.translationSettings]
+  );
+
+  // Automatic real-time client fallback: if any article in the active snapshot
+  // or a historical archive lacks a pre-translated Chinese title, translate it in real time.
+  useEffect(() => {
+    if (userState.translationSettings.mode === 'off') return;
+    const pool = activeView === 'archives' ? loadedArchive?.articles || [] : resolved.articles;
+    const missing = pool.filter((a) => !a.titleZh && !translationCache[a.id]).slice(0, 15);
+    if (missing.length === 0) return;
+
+    let cancelled = false;
+    (async () => {
+      for (const item of missing) {
+        if (cancelled) break;
+        try {
+          const res = await translateArticleRealtime(item, userState.translationSettings);
+          if (cancelled) break;
+          setTranslationCache((prev) => {
+            if (prev[item.id]) return prev;
+            const next = { ...prev, [item.id]: res };
+            saveTranslationCache(next);
+            return next;
+          });
+        } catch {
+          break; // Stop silently on transient offline/network error
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
     };
-    setTranslationCache(nextCache);
-    saveTranslationCache(nextCache);
-    setCacheStats(getCacheStats());
-  };
+  }, [activeView, loadedArchive, resolved.articles, translationCache, userState.translationSettings]);
 
   const handleInstallPwa = async () => {
     if (!installPrompt) return;
@@ -405,10 +457,6 @@ export function App() {
     [userState.trackedEvents]
   );
 
-  const canCustomTranslate =
-    userState.translationSettings.mode === 'custom-api' &&
-    Boolean(userState.translationSettings.endpointUrl.trim());
-
   return (
     <div className="min-h-screen flex flex-col">
       <Header
@@ -426,6 +474,7 @@ export function App() {
         effectiveDark={effectiveDark}
         onToggleTheme={handleToggleTheme}
         translationMode={userState.translationSettings.mode}
+        onCycleTranslationMode={handleCycleTranslationMode}
         onOpenSettings={() => {
           setCacheStats(getCacheStats());
           setSettingsOpen(true);
@@ -517,7 +566,6 @@ export function App() {
                   bookmarks={userState.bookmarks}
                   translationMode={userState.translationSettings.mode}
                   translationCache={translationCache}
-                  canCustomTranslate={canCustomTranslate}
                   onSelectCategory={(cat) => {
                     setFilters((prev) => ({ ...prev, category: cat }));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -546,6 +594,8 @@ export function App() {
                 }
                 onTrackCluster={handleTrackCluster}
                 trackedClusterIds={trackedClusterIds}
+                translationMode={userState.translationSettings.mode}
+                translationCache={translationCache}
                 onOpenArticle={handleOpenArticle}
               />
             )}
@@ -558,6 +608,8 @@ export function App() {
                 onAddTrackedEvent={handleAddTrackedEvent}
                 onRemoveTrackedEvent={handleRemoveTrackedEvent}
                 onTrackCluster={handleTrackCluster}
+                translationMode={userState.translationSettings.mode}
+                translationCache={translationCache}
                 onOpenArticle={handleOpenArticle}
               />
             )}
@@ -569,6 +621,8 @@ export function App() {
                 loadedArchive={loadedArchive}
                 isLoadingArchive={isLoadingArchive}
                 onSelectArchive={handleSelectArchive}
+                translationMode={userState.translationSettings.mode}
+                translationCache={translationCache}
                 onOpenArticle={handleOpenArticle}
               />
             )}
@@ -592,7 +646,6 @@ export function App() {
                 clusterById={resolved.clusterById}
                 translationMode={userState.translationSettings.mode}
                 translationCache={translationCache}
-                canCustomTranslate={canCustomTranslate}
                 onToggleBookmark={handleToggleBookmark}
                 onToggleRead={handleToggleRead}
                 onOpenArticle={handleOpenArticle}
