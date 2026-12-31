@@ -37,6 +37,8 @@ interface FilterBarProps {
 
 const COUNTRY_OPTIONS = [
   { code: 'all', label: '全部国家/地区' },
+  { code: 'CN', label: '中国内地 (CN)' },
+  { code: 'HK', label: '中国香港 (HK)' },
   { code: 'US', label: '美国 (US)' },
   { code: 'UK', label: '英国 (UK)' },
   { code: 'FR', label: '法国 (FR)' },
@@ -90,6 +92,7 @@ export function FilterBar({
             {(
               [
                 ['all', '全球'],
+                ['china', '中国'],
                 ['us', '美国'],
                 ['uk', '英国'],
                 ['europe', '欧洲'],

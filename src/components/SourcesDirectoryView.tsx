@@ -47,7 +47,7 @@ export function SourcesDirectoryView({
           <div className="flex items-center gap-2">
             <Database className="w-5 h-5 text-[var(--accent-blue)]" />
             <h2 className="font-editorial text-xl font-bold">
-              欧美顶级媒体可扩展数据库 ({sources.length} 家)
+              全球顶级媒体可扩展数据库 ({sources.length} 家)
             </h2>
           </div>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -63,7 +63,7 @@ export function SourcesDirectoryView({
 
         <div className="flex flex-wrap gap-2 text-xs">
           <div className="inline-flex rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-page)] p-0.5">
-            {(['all', 'us', 'uk', 'europe'] as RegionId[]).map((r) => (
+            {(['all', 'china', 'us', 'uk', 'europe'] as RegionId[]).map((r) => (
               <button
                 key={r}
                 type="button"

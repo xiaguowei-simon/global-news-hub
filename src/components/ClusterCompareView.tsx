@@ -368,9 +368,10 @@ export function ClusterCompareView({
                             {(() => {
                               const zhTitle = translationCache[article.id]?.titleZh ?? article.titleZh;
                               const zhSum = translationCache[article.id]?.summaryZh ?? article.summaryZh;
+                              const sameAsOrig = !zhTitle || zhTitle.trim() === article.title.trim();
                               return (
                                 <>
-                                  {translationMode !== 'off' && zhTitle ? (
+                                  {translationMode !== 'off' && zhTitle && !sameAsOrig ? (
                                     <>
                                       <h4 className="text-base font-bold text-[var(--text-primary)]">
                                         <a

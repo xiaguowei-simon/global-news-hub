@@ -18,12 +18,13 @@ import {
 } from '../../src/lib/translation';
 import type { EventCluster, NewsArticle, TrackedEvent } from '../../src/types/news';
 
-describe('Media Catalog Integrity (26 Required Outlets)', () => {
+describe('Media Catalog Integrity (36 Global Outlets incl. China)', () => {
   const catalogPath = path.resolve(process.cwd(), 'scripts/media-catalog.json');
   const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
 
-  it('contains all 26 required outlets across US (10), UK (8), Europe (8)', () => {
-    expect(catalog.length).toBe(26);
+  it('contains all 36 outlets across China (10), US (10), UK (8), Europe (8)', () => {
+    expect(catalog.length).toBe(36);
+    expect(catalog.filter((s: { region: string }) => s.region === 'china').length).toBe(10);
     expect(catalog.filter((s: { region: string }) => s.region === 'us').length).toBe(10);
     expect(catalog.filter((s: { region: string }) => s.region === 'uk').length).toBe(8);
     expect(catalog.filter((s: { region: string }) => s.region === 'europe').length).toBe(8);

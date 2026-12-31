@@ -549,5 +549,196 @@
       { "url": "https://www.euronews.com/rss?level=vertical&name=next", "category": "tech", "label": "Next / Tech" },
       { "url": "https://www.euronews.com/rss?level=vertical&name=culture", "category": "culture", "label": "Culture" }
     ]
+  },
+  {
+    "id": "scmp",
+    "name": "South China Morning Post",
+    "zhName": "南华早报",
+    "shortName": "SCMP",
+    "country": "HK",
+    "countryZh": "中国香港",
+    "region": "china",
+    "language": "en",
+    "website": "https://www.scmp.com",
+    "paywallType": "metered",
+    "categories": ["china", "top-stories", "business", "tech", "world"],
+    "status": "active",
+    "statusReason": "官方 scmp.com 多频道 RSS 稳定实时更新（已实测 China/News/Business/Tech/World 5 源可用）。",
+    "alternativeNote": "香港老牌英文大报，聚焦中国政经、科技与大中华区深度动态，自动提供实时中文译文。",
+    "feeds": [
+      { "url": "https://www.scmp.com/rss/4/feed", "category": "china", "label": "China" },
+      { "url": "https://www.scmp.com/rss/91/feed", "category": "top-stories", "label": "SCMP Top News" },
+      { "url": "https://www.scmp.com/rss/92/feed", "category": "business", "label": "China Business" },
+      { "url": "https://www.scmp.com/rss/36/feed", "category": "tech", "label": "China Tech" },
+      { "url": "https://www.scmp.com/rss/5/feed", "category": "world", "label": "World" }
+    ]
+  },
+  {
+    "id": "chinanews",
+    "name": "China News Service",
+    "zhName": "中国新闻网",
+    "shortName": "中新网",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "zh",
+    "website": "https://www.chinanews.com.cn",
+    "paywallType": "free",
+    "categories": ["china", "top-stories"],
+    "status": "active",
+    "statusReason": "官方即时滚动 RSS（scroll-news.xml）实时更新正常可用（分频道旧 RSS 404 已剔除）。",
+    "alternativeNote": "中文原版新闻全文免费开放。",
+    "feeds": [
+      { "url": "https://www.chinanews.com.cn/rss/scroll-news.xml", "category": "china", "label": "即时新闻" }
+    ]
+  },
+  {
+    "id": "cgtn",
+    "name": "CGTN",
+    "zhName": "中国国际电视台",
+    "shortName": "CGTN",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "en",
+    "website": "https://www.cgtn.com",
+    "paywallType": "free",
+    "categories": ["china", "world", "business", "tech"],
+    "status": "active",
+    "statusReason": "官方 cgtn.com/subscribe/rss 多频道正常可用。",
+    "alternativeNote": "免费开放阅读，提供中国对外官方英文报道视角并自动实时译为中文。",
+    "feeds": [
+      { "url": "https://www.cgtn.com/subscribe/rss/section/china.xml", "category": "china", "label": "China" },
+      { "url": "https://www.cgtn.com/subscribe/rss/section/business.xml", "category": "business", "label": "Business" },
+      { "url": "https://www.cgtn.com/subscribe/rss/section/tech-sci.xml", "category": "tech", "label": "Tech & Sci" },
+      { "url": "https://www.cgtn.com/subscribe/rss/section/world.xml", "category": "world", "label": "World" }
+    ]
+  },
+  {
+    "id": "sixthtone",
+    "name": "Sixth Tone",
+    "zhName": "第六声",
+    "shortName": "Sixth Tone",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "en",
+    "website": "https://www.sixthtone.com",
+    "paywallType": "free",
+    "categories": ["china", "deep-dive", "culture"],
+    "status": "active",
+    "statusReason": "澎湃旗下英文深度媒体官方 RSS（sixthtone.com/rss）实时更新可用。",
+    "alternativeNote": "聚焦当代中国社会、文化与商业特稿，全文免费开放并自动译为中文。",
+    "feeds": [
+      { "url": "https://www.sixthtone.com/rss", "category": "china", "label": "China Features" }
+    ]
+  },
+  {
+    "id": "ftchinese",
+    "name": "FTChinese",
+    "zhName": "FT 中文网",
+    "shortName": "FT中文网",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "zh",
+    "website": "https://www.ftchinese.com",
+    "paywallType": "metered",
+    "categories": ["china", "business", "deep-dive"],
+    "status": "active",
+    "statusReason": "英国《金融时报》中文网官方全站 RSS 正常可用。",
+    "alternativeNote": "提供中文深度财经与中国经济观察，部分付费专栏需官方会员。",
+    "feeds": [
+      { "url": "https://www.ftchinese.com/rss/feed", "category": "china", "label": "每日精选" }
+    ]
+  },
+  {
+    "id": "huxiu",
+    "name": "Huxiu",
+    "zhName": "虎嗅",
+    "shortName": "虎嗅",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "zh",
+    "website": "https://www.huxiu.com",
+    "paywallType": "free",
+    "categories": ["china", "business", "tech", "deep-dive"],
+    "status": "active",
+    "statusReason": "官方 huxiu.com/rss/0.xml 实时更新正常可用。",
+    "alternativeNote": "聚焦中国科技、商业与产业深度分析，中文原版免费阅读。",
+    "feeds": [
+      { "url": "https://www.huxiu.com/rss/0.xml", "category": "china", "label": "商业与科技深度" }
+    ]
+  },
+  {
+    "id": "ithome",
+    "name": "ITHome",
+    "zhName": "IT 之家",
+    "shortName": "IT之家",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "zh",
+    "website": "https://www.ithome.com",
+    "paywallType": "free",
+    "categories": ["china", "tech"],
+    "status": "active",
+    "statusReason": "官方 ithome.com/rss/ 实时高频更新正常可用。",
+    "alternativeNote": "覆盖中国科技、芯片、新能源汽车与消费电子快讯，免费阅读。",
+    "feeds": [
+      { "url": "https://www.ithome.com/rss/", "category": "tech", "label": "中国科技快讯" }
+    ]
+  },
+  {
+    "id": "caixin",
+    "name": "Caixin",
+    "zhName": "财新",
+    "shortName": "财新",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "zh",
+    "website": "https://www.caixin.com",
+    "paywallType": "paywall",
+    "categories": ["china", "business", "deep-dive"],
+    "status": "unavailable",
+    "statusReason": "实测 caixinglobal.com 官方 RSS 返回 HTTP 403/404，财新未对外开放公开 RSS 源。",
+    "alternativeNote": "请直接访问 caixin.com（中文）或 caixinglobal.com（英文）官网订阅阅读。",
+    "feeds": []
+  },
+  {
+    "id": "xinhua",
+    "name": "Xinhua News",
+    "zhName": "新华网",
+    "shortName": "新华网",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "zh",
+    "website": "https://www.news.cn",
+    "paywallType": "free",
+    "categories": ["china", "world"],
+    "status": "unavailable",
+    "statusReason": "实测旧版 xinhuanet.com 官方 RSS 最新条目停更于 2017–2018 年；为防止陈旧新闻冒充实时动态已主动禁用。",
+    "alternativeNote": "请直接访问 news.cn 官网或新华社官方客户端获取实时电讯。",
+    "feeds": []
+  },
+  {
+    "id": "thepaper",
+    "name": "The Paper",
+    "zhName": "澎湃新闻",
+    "shortName": "澎湃新闻",
+    "country": "CN",
+    "countryZh": "中国",
+    "region": "china",
+    "language": "zh",
+    "website": "https://www.thepaper.cn",
+    "paywallType": "free",
+    "categories": ["china", "deep-dive"],
+    "status": "unavailable",
+    "statusReason": "实测 thepaper.cn/rss 返回 HTML 网页而非有效 XML RSS，中文主站未开放公开 RSS。",
+    "alternativeNote": "可直接访问 thepaper.cn 官网，或在本工作台阅读其旗下已接入官方 RSS 的英文深度媒体 Sixth Tone（第六声）。",
+    "feeds": []
   }
 ]

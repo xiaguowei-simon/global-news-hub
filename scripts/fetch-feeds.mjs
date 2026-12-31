@@ -72,7 +72,8 @@ function stripHtml(raw) {
     .replace(/&gt;/gi, '>')
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -353,6 +354,17 @@ async function fetchWithRetry(url, attempt = 0) {
   }
 }
 
+function parsePubDateMs(rawDate, nowMs) {
+  if (!rawDate) return nowMs;
+  const cleaned = String(rawDate).replace(/\s+/g, ' ').trim();
+  const direct = Date.parse(cleaned);
+  if (!Number.isNaN(direct)) return Math.min(direct, nowMs);
+  // Handle Sixth Tone format like "2026 Dec 31 01:00:54 PST"
+  const pstFixed = cleaned.replace(/\bPST\b/i, '-0800').replace(/\bPDT\b/i, '-0700').replace(/\bCST\b/i, '+0800');
+  const retry = Date.parse(pstFixed);
+  return Number.isNaN(retry) ? nowMs : Math.min(retry, nowMs);
+}
+
 export function parseFeedXml(xmlText, source, feed, nowMs = Date.now()) {
   const parsed = xmlParser.parse(xmlText);
   let rawItems = [];
@@ -382,8 +394,7 @@ export function parseFeedXml(xmlText, source, feed, nowMs = Date.now()) {
       textOf(item['dc:date']) ||
       textOf(item['a10:updated']);
 
-    const parsedMs = rawDate ? Date.parse(rawDate) : nowMs;
-    const publishedMs = Number.isNaN(parsedMs) ? nowMs : Math.min(parsedMs, nowMs);
+    const publishedMs = parsePubDateMs(rawDate, nowMs);
     if (publishedMs < cutoffMs) continue;
 
     const rawDesc =
@@ -485,6 +496,7 @@ async function translateArticlesAndClusters(articles, clusters, nowIso) {
   const requests = [];
 
   for (const a of articles) {
+    if (a.language === 'zh') continue;
     requests.push({ lang: a.language, text: a.title });
     if (a.summary) {
       requests.push({ lang: a.language, text: a.summary });
@@ -499,6 +511,16 @@ async function translateArticlesAndClusters(articles, clusters, nowIso) {
 
   let translatedTitles = 0;
   for (const a of articles) {
+    if (a.language === 'zh') {
+      a.titleZh = a.title;
+      a.summaryZh = a.summary || null;
+      a.translationMeta = {
+        provider: '中文原版报道',
+        translatedAt: nowIso,
+      };
+      translatedTitles++;
+      continue;
+    }
     const lang = ['en', 'fr', 'de', 'es'].includes(a.language) ? a.language : 'en';
     const tZh = cache.get(cacheKey(lang, a.title)) || null;
     const sZh = a.summary ? cache.get(cacheKey(lang, a.summary)) || null : null;
@@ -591,7 +613,7 @@ async function main() {
   for (const r of feedResults) {
     for (const item of r.items) {
       const cleanUrl = item.url.split('?')[0].replace(/\/$/, '').toLowerCase();
-      const titleKey = `${item.sourceId}::${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '')}`;
+      const titleKey = `${item.sourceId}::${item.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')}`;
       if (seenUrls.has(cleanUrl) || seenSourceTitles.has(titleKey)) continue;
       seenUrls.add(cleanUrl);
       seenSourceTitles.add(titleKey);

@@ -3,12 +3,13 @@ export type CategoryId =
   | 'world'
   | 'business'
   | 'tech'
+  | 'china'
   | 'europe'
   | 'us'
   | 'culture'
   | 'deep-dive';
 
-export type RegionId = 'all' | 'us' | 'uk' | 'europe';
+export type RegionId = 'all' | 'china' | 'us' | 'uk' | 'europe';
 export type ContentType = 'news' | 'analysis' | 'opinion';
 export type DataMode = 'live' | 'demo';
 export type ThemeMode = 'light' | 'dark' | 'system';
@@ -34,6 +35,7 @@ export const CATEGORIES: CategoryMeta[] = [
   { id: 'world', labelZh: '国际重大事件', labelEn: 'World', description: '国际政治、外交与地缘动态' },
   { id: 'business', labelZh: '全球商业财经', labelEn: 'Business & Finance', description: '宏观经济、金融市场与企业动态' },
   { id: 'tech', labelZh: '科技与人工智能', labelEn: 'Tech & AI', description: '人工智能、半导体与数字监管' },
+  { id: 'china', labelZh: '中国新闻', labelEn: 'China', description: '中国政经、科技产业、大中华区与涉华深度报道' },
   { id: 'europe', labelZh: '欧洲新闻', labelEn: 'Europe', description: '欧盟政策、英法德西与欧洲议题' },
   { id: 'us', labelZh: '美国新闻', labelEn: 'United States', description: '美国政治、经济与社会报道' },
   { id: 'culture', labelZh: '文化艺术', labelEn: 'Culture & Arts', description: '文化批评、电影、文学与设计' },
@@ -66,7 +68,7 @@ export interface MediaSource {
   shortName: string;
   country: string;
   countryZh: string;
-  region: 'us' | 'uk' | 'europe';
+  region: 'china' | 'us' | 'uk' | 'europe';
   language: string;
   website: string;
   paywallType: 'free' | 'metered' | 'paywall';
@@ -97,7 +99,7 @@ export interface NewsArticle {
   sourceZhName: string;
   country: string;
   countryZh: string;
-  region: 'us' | 'uk' | 'europe';
+  region: 'china' | 'us' | 'uk' | 'europe';
   language: string;
   paywallType: 'free' | 'metered' | 'paywall';
   title: string;

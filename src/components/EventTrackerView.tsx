@@ -204,7 +204,7 @@ export function EventTrackerView({
                                 <span>{translationMode !== 'off' && zh ? zh : a.title}</span>
                                 <ExternalLink className="w-3 h-3 shrink-0" />
                               </a>
-                              {translationMode !== 'off' && zh && (
+                              {translationMode !== 'off' && zh && zh.trim() !== a.title.trim() && (
                                 <p className="font-editorial text-xs text-[var(--text-muted)] mt-0.5">
                                   {a.title}
                                 </p>

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'gnh-v1.1.0';
+const CACHE_VERSION = 'gnh-v1.2.0';
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 

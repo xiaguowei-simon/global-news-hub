@@ -47,8 +47,10 @@ export function formatPaywallLabel(paywall: MediaSource['paywallType']): {
   }
 }
 
-export function formatRegionLabel(region: 'all' | 'us' | 'uk' | 'europe'): string {
+export function formatRegionLabel(region: 'all' | 'china' | 'us' | 'uk' | 'europe'): string {
   switch (region) {
+    case 'china':
+      return '中国';
     case 'us':
       return '美国';
     case 'uk':
@@ -62,6 +64,7 @@ export function formatRegionLabel(region: 'all' | 'us' | 'uk' | 'europe'): strin
 
 export function formatLanguageLabel(lang: string): string {
   const map: Record<string, string> = {
+    zh: '中文',
     en: '英语',
     fr: '法语',
     de: '德语',

@@ -57,6 +57,9 @@ export function ArticleCard({
 
   const effectiveTitleZh = cachedTranslation?.titleZh ?? article.titleZh;
   const effectiveSummaryZh = cachedTranslation?.summaryZh ?? article.summaryZh ?? null;
+  const isNativeZh =
+    article.language === 'zh' ||
+    (Boolean(effectiveTitleZh) && effectiveTitleZh?.trim() === article.title.trim());
   const showZh = translationMode !== 'off';
   const zhFirst = translationMode === 'bilingual-zh-first' || translationMode === 'custom-api';
 
@@ -155,8 +158,20 @@ export function ArticleCard({
           </a>
         )}
 
-        {/* Bilingual Headline Block (Always preserves original title!) */}
-        {showZh && effectiveTitleZh && zhFirst ? (
+        {/* Bilingual Headline Block (Always preserves original title; avoids duplicating native Chinese titles!) */}
+        {isNativeZh ? (
+          <h3 className={`font-bold leading-snug text-[var(--text-primary)] ${headlineSizeClass}`}>
+            <a
+              href={article.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => onOpenArticle(article)}
+              className="hover:text-[var(--accent-blue)] transition-colors"
+            >
+              {article.title}
+            </a>
+          </h3>
+        ) : showZh && effectiveTitleZh && zhFirst ? (
           <>
             <h3 className={`font-bold leading-snug text-[var(--text-primary)] ${headlineSizeClass}`}>
               <a
@@ -233,7 +248,7 @@ export function ArticleCard({
                 >
                   {effectiveSummaryZh}
                 </p>
-                {variant === 'lead' && article.summary && (
+                {variant === 'lead' && !isNativeZh && article.summary && effectiveSummaryZh !== article.summary && (
                   <p className="text-xs text-[var(--text-muted)] leading-relaxed line-clamp-2">
                     {article.summary}
                   </p>

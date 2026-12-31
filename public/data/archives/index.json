@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T10:11:38.324Z",
+  "updatedAt": "2026-12-31T10:26:13.098Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T10:11:38.324Z",
-      "articleCount": 709,
-      "clusterCount": 41,
-      "topHeadline": "Le Soudan et l’Ethiopie entraînés dans la spirale de la guerre",
-      "topHeadlineZh": "苏丹和埃塞俄比亚陷入战争漩涡",
+      "generatedAt": "2026-12-31T10:26:13.098Z",
+      "articleCount": 839,
+      "clusterCount": 40,
+      "topHeadline": "First country enters 2027 as celebrations usher in New Year",
+      "topHeadlineZh": "第一个国家进入 2027 年，庆祝活动迎来新年",
       "file": "./data/archives/2026-12-31.json"
     },
     {

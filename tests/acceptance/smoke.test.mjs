@@ -44,12 +44,20 @@ test('Service Worker dist/sw.js exists and uses relative paths', () => {
 
 test('Static data snapshots (sources, latest, demo, archives) exist and preserve live vs demo honesty', () => {
   const sources = JSON.parse(fs.readFileSync(path.join(DIST, 'data/sources.json'), 'utf8'));
-  assert.equal(sources.sources.length, 26, 'Must include all 26 required media outlets');
+  assert.equal(sources.sources.length, 36, 'Must include all 36 global media outlets (incl. China)');
+  assert.ok(
+    sources.sources.some((s) => s.region === 'china' && s.status === 'active'),
+    'Must include active China region outlets'
+  );
 
   const latest = JSON.parse(fs.readFileSync(path.join(DIST, 'data/latest.json'), 'utf8'));
   assert.equal(latest.mode, 'live');
   assert.equal(latest.isDemo, false);
   assert.ok(latest.articles.length > 0, 'Live snapshot must include verified real RSS articles');
+  assert.ok(
+    latest.articles.some((a) => a.region === 'china' || a.category === 'china'),
+    'Live snapshot must include China section articles'
+  );
 
   const demo = JSON.parse(fs.readFileSync(path.join(DIST, 'data/demo.json'), 'utf8'));
   assert.equal(demo.mode, 'demo');

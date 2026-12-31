@@ -140,6 +140,7 @@ export function ArchiveView({
               {filteredItems.slice(0, 80).map((a) => {
                 const zhT = translationCache[a.id]?.titleZh ?? a.titleZh;
                 const zhS = translationCache[a.id]?.summaryZh ?? a.summaryZh;
+                const sameAsOrig = !zhT || zhT.trim() === a.title.trim();
                 return (
                   <div key={a.id} className="py-3 flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -150,7 +151,7 @@ export function ArchiveView({
                         <span>{CATEGORY_MAP[a.category]?.labelZh ?? a.category}</span>
                         <span className="font-tabular">{formatExactTimestamp(a.publishedAt)}</span>
                       </div>
-                      {translationMode !== 'off' && zhT ? (
+                      {translationMode !== 'off' && zhT && !sameAsOrig ? (
                         <>
                           <a
                             href={a.url}

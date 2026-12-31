@@ -159,7 +159,7 @@ export function HistoryView({ history, onClearHistory }: HistoryViewProps) {
                   <span>{CATEGORY_MAP[item.category]?.labelZh ?? item.category}</span>
                   <span className="font-tabular">阅读于 {formatExactTimestamp(item.readAt)}</span>
                 </div>
-                {item.titleZh ? (
+                {item.titleZh && item.titleZh.trim() !== item.title.trim() ? (
                   <>
                     <a
                       href={item.url}
