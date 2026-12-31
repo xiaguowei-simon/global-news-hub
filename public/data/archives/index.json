@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T16:57:06.717Z",
+  "updatedAt": "2026-12-31T18:54:50.312Z",
   "archives": [
     {
       "date": "2026-12-31",
-      "generatedAt": "2026-12-31T16:57:06.717Z",
-      "articleCount": 831,
-      "clusterCount": 37,
-      "topHeadline": "South Korean entrepreneur who transformed Fila into global group dies in Seoul",
-      "topHeadlineZh": null,
+      "generatedAt": "2026-12-31T18:54:50.312Z",
+      "articleCount": 832,
+      "clusterCount": 38,
+      "topHeadline": "California Fines State Farm $2.5 Million Over 2025 Wildfires",
+      "topHeadlineZh": "加州因 2025 年野火对州立农场罚款 250 万美元",
       "file": "./data/archives/2026-12-31.json"
     },
     {
