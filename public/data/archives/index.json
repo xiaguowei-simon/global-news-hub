@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T07:21:32.108Z",
+  "updatedAt": "2027-01-01T08:57:30.936Z",
   "archives": [
     {
       "date": "2027-01-01",
-      "generatedAt": "2027-01-01T07:21:32.108Z",
-      "articleCount": 847,
-      "clusterCount": 43,
-      "topHeadline": "Ce qui change le 1ᵉʳ janvier pour votre budget : gel des APL, hausse du prix du gaz et du passe Navigo, nouvelles règles du cumul emploi-retraite...",
-      "topHeadlineZh": "1 月 1 日你的预算会有哪些变化：APL 冻结、汽油和 Navigo 通行证价格上涨、就业和退休相结合的新规则等。",
+      "generatedAt": "2027-01-01T08:57:30.936Z",
+      "articleCount": 851,
+      "clusterCount": 44,
+      "topHeadline": "江苏扬州元旦迎新长跑鸣枪开跑 近万民众奔跑迎新年",
+      "topHeadlineZh": "江苏扬州元旦迎新长跑鸣枪开跑 近万民众奔跑迎新年",
       "file": "./data/archives/2027-01-01.json"
     },
     {
