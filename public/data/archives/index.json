@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T13:00:31.821Z",
+  "updatedAt": "2027-01-01T14:56:11.386Z",
   "archives": [
     {
       "date": "2027-01-01",
-      "generatedAt": "2027-01-01T13:00:31.821Z",
-      "articleCount": 837,
-      "clusterCount": 43,
-      "topHeadline": "From Anta to Bingxue: Chinese brands rapidly expand in US despite tensions",
-      "topHeadlineZh": "从安踏到冰雪：尽管局势紧张，中国品牌在美国迅速扩张",
+      "generatedAt": "2027-01-01T14:56:11.386Z",
+      "articleCount": 833,
+      "clusterCount": 42,
+      "topHeadline": "Effekte der Böllerei: Höchste Feinstaubbelastung an Silvester in Duisburg",
+      "topHeadlineZh": "鞭炮的影响：杜伊斯堡跨年夜颗粒物污染最高",
       "file": "./data/archives/2027-01-01.json"
     },
     {
