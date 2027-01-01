@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T01:16:27.450Z",
+  "updatedAt": "2027-01-01T02:57:08.717Z",
   "archives": [
     {
       "date": "2027-01-01",
-      "generatedAt": "2027-01-01T01:16:27.450Z",
-      "articleCount": 836,
-      "clusterCount": 44,
-      "topHeadline": "Notfälle: Feuerwehr in Frankfurt mit Feuerwerkskörpern beschossen",
-      "topHeadlineZh": "紧急情况：法兰克福消防队遭烟花袭击",
+      "generatedAt": "2027-01-01T02:57:08.717Z",
+      "articleCount": 842,
+      "clusterCount": 43,
+      "topHeadline": "Trump urges US probes under Cold War-era anti-communist law",
+      "topHeadlineZh": "特朗普敦促美国根据冷战时期的反共法进行调查",
       "file": "./data/archives/2027-01-01.json"
     },
     {
