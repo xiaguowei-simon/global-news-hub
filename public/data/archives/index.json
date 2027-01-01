@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T08:57:30.936Z",
+  "updatedAt": "2027-01-01T10:54:23.018Z",
   "archives": [
     {
       "date": "2027-01-01",
-      "generatedAt": "2027-01-01T08:57:30.936Z",
-      "articleCount": 851,
+      "generatedAt": "2027-01-01T10:54:23.018Z",
+      "articleCount": 845,
       "clusterCount": 44,
-      "topHeadline": "江苏扬州元旦迎新长跑鸣枪开跑 近万民众奔跑迎新年",
-      "topHeadlineZh": "江苏扬州元旦迎新长跑鸣枪开跑 近万民众奔跑迎新年",
+      "topHeadline": "China's BYD posts weakest sales growth in six years as competition intensifies",
+      "topHeadlineZh": "随着竞争加剧，中国比亚迪销量增长六年来最弱",
       "file": "./data/archives/2027-01-01.json"
     },
     {
