@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T20:48:42.202Z",
+  "updatedAt": "2027-01-01T22:43:51.505Z",
   "archives": [
     {
       "date": "2027-01-01",
-      "generatedAt": "2027-01-01T20:48:42.202Z",
-      "articleCount": 815,
+      "generatedAt": "2027-01-01T22:43:51.505Z",
+      "articleCount": 813,
       "clusterCount": 50,
-      "topHeadline": "»Tatort« Hannover: Ungeklärte Umstände, was heißt das denn?",
-      "topHeadlineZh": "“Tatort”汉诺威：无法解释的情况，这意味着什么？",
+      "topHeadline": "Severe storm washes out New Year celebrations across California",
+      "topHeadlineZh": "强风暴摧毁了加州的新年庆祝活动",
       "file": "./data/archives/2027-01-01.json"
     },
     {
