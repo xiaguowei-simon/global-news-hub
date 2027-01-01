@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T16:54:30.985Z",
+  "updatedAt": "2027-01-01T18:55:48.140Z",
   "archives": [
     {
       "date": "2027-01-01",
-      "generatedAt": "2027-01-01T16:54:30.985Z",
-      "articleCount": 823,
-      "clusterCount": 46,
-      "topHeadline": "Diet Pills, Pets and Jet Skis: New Laws Taking Effect on Jan. 1",
-      "topHeadlineZh": "减肥药、宠物和摩托艇：新法律将于 1 月 1 日生效",
+      "generatedAt": "2027-01-01T18:55:48.140Z",
+      "articleCount": 822,
+      "clusterCount": 49,
+      "topHeadline": "Un nuevo naufragio en el Mediterráneo deja al menos 25 migrantes desaparecidos",
+      "topHeadlineZh": "地中海发生新沉船事故，造成至少 25 名移民失踪",
       "file": "./data/archives/2027-01-01.json"
     },
     {
