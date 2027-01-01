@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T10:54:23.018Z",
+  "updatedAt": "2027-01-01T13:00:31.821Z",
   "archives": [
     {
       "date": "2027-01-01",
-      "generatedAt": "2027-01-01T10:54:23.018Z",
-      "articleCount": 845,
-      "clusterCount": 44,
-      "topHeadline": "China's BYD posts weakest sales growth in six years as competition intensifies",
-      "topHeadlineZh": "随着竞争加剧，中国比亚迪销量增长六年来最弱",
+      "generatedAt": "2027-01-01T13:00:31.821Z",
+      "articleCount": 837,
+      "clusterCount": 43,
+      "topHeadline": "From Anta to Bingxue: Chinese brands rapidly expand in US despite tensions",
+      "topHeadlineZh": "从安踏到冰雪：尽管局势紧张，中国品牌在美国迅速扩张",
       "file": "./data/archives/2027-01-01.json"
     },
     {
