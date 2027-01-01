@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T02:57:08.717Z",
+  "updatedAt": "2027-01-01T05:07:19.123Z",
   "archives": [
     {
       "date": "2027-01-01",
-      "generatedAt": "2027-01-01T02:57:08.717Z",
-      "articleCount": 842,
-      "clusterCount": 43,
-      "topHeadline": "Trump urges US probes under Cold War-era anti-communist law",
-      "topHeadlineZh": "特朗普敦促美国根据冷战时期的反共法进行调查",
+      "generatedAt": "2027-01-01T05:07:19.123Z",
+      "articleCount": 843,
+      "clusterCount": 47,
+      "topHeadline": "Europe welcomes 2027 with fireworks, grapes and hopes for peace",
+      "topHeadlineZh": "欧洲用烟花、葡萄和和平的希望迎接2027年",
       "file": "./data/archives/2027-01-01.json"
     },
     {
