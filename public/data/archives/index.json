@@ -1,7 +1,16 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T22:43:51.505Z",
+  "updatedAt": "2027-01-02T01:06:29.032Z",
   "archives": [
+    {
+      "date": "2027-01-02",
+      "generatedAt": "2027-01-02T01:06:29.032Z",
+      "articleCount": 822,
+      "clusterCount": 48,
+      "topHeadline": "伊斯兰革命卫队：对美以发动代号为“明确胜利”的首轮反击",
+      "topHeadlineZh": "伊斯兰革命卫队：对美以发动代号为“明确胜利”的首轮反击",
+      "file": "./data/archives/2027-01-02.json"
+    },
     {
       "date": "2027-01-01",
       "generatedAt": "2027-01-01T22:43:51.505Z",
