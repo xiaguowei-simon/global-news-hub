@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T04:54:39.584Z",
+  "updatedAt": "2027-01-02T07:03:33.632Z",
   "archives": [
     {
       "date": "2027-01-02",
-      "generatedAt": "2027-01-02T04:54:39.584Z",
-      "articleCount": 825,
-      "clusterCount": 51,
-      "topHeadline": "Occupancy at Queen Mary Hospital hits capacity as Hong Kong enters peak winter flu season",
-      "topHeadlineZh": "香港进入冬季流感高峰期 玛丽医院住院人数已达饱和",
+      "generatedAt": "2027-01-02T07:03:33.632Z",
+      "articleCount": 821,
+      "clusterCount": 49,
+      "topHeadline": "Swedish Army Museum to close for years, leaving fate of Polish war spoils unclear",
+      "topHeadlineZh": "瑞典陆军博物馆将关闭多年，波兰战利品的命运尚不明朗",
       "file": "./data/archives/2027-01-02.json"
     },
     {
