@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T02:54:20.245Z",
+  "updatedAt": "2027-01-02T04:54:39.584Z",
   "archives": [
     {
       "date": "2027-01-02",
-      "generatedAt": "2027-01-02T02:54:20.245Z",
-      "articleCount": 828,
+      "generatedAt": "2027-01-02T04:54:39.584Z",
+      "articleCount": 825,
       "clusterCount": 51,
-      "topHeadline": "Irankrieg: Iran meldet Tod von früherem Präsidentschaftskandidaten",
-      "topHeadlineZh": "伊朗战争：伊朗报告前总统候选人死亡",
+      "topHeadline": "Occupancy at Queen Mary Hospital hits capacity as Hong Kong enters peak winter flu season",
+      "topHeadlineZh": "香港进入冬季流感高峰期 玛丽医院住院人数已达饱和",
       "file": "./data/archives/2027-01-02.json"
     },
     {
