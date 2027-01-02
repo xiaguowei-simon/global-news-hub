@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T01:06:29.032Z",
+  "updatedAt": "2027-01-02T02:54:20.245Z",
   "archives": [
     {
       "date": "2027-01-02",
-      "generatedAt": "2027-01-02T01:06:29.032Z",
-      "articleCount": 822,
-      "clusterCount": 48,
-      "topHeadline": "伊斯兰革命卫队：对美以发动代号为“明确胜利”的首轮反击",
-      "topHeadlineZh": "伊斯兰革命卫队：对美以发动代号为“明确胜利”的首轮反击",
+      "generatedAt": "2027-01-02T02:54:20.245Z",
+      "articleCount": 828,
+      "clusterCount": 51,
+      "topHeadline": "Irankrieg: Iran meldet Tod von früherem Präsidentschaftskandidaten",
+      "topHeadlineZh": "伊朗战争：伊朗报告前总统候选人死亡",
       "file": "./data/archives/2027-01-02.json"
     },
     {
