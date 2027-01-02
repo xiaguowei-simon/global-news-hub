@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T08:51:25.943Z",
+  "updatedAt": "2027-01-02T10:43:49.169Z",
   "archives": [
     {
       "date": "2027-01-02",
-      "generatedAt": "2027-01-02T08:51:25.943Z",
-      "articleCount": 818,
-      "clusterCount": 46,
-      "topHeadline": "Gleichstellung: Frauenanteil in Dax-Vorständen erreicht Rekordhoch",
-      "topHeadlineZh": "平等：DAX 董事会中的女性比例创历史新高",
+      "generatedAt": "2027-01-02T10:43:49.169Z",
+      "articleCount": 826,
+      "clusterCount": 43,
+      "topHeadline": "Middle East war reignites with major US, Israeli strikes, Iran retaliation",
+      "topHeadlineZh": null,
       "file": "./data/archives/2027-01-02.json"
     },
     {
